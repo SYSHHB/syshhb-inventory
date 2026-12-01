@@ -2497,7 +2497,7 @@ function saveImg(){
 }`;
 function openReportWindow(title,body,opts={}){
   const w=window.open('','_blank');if(!w){toast(T('Allow pop-ups for this site to open reports.'),'error');return}
-  const logo=document.querySelector('.side-brand img').src,gen=escapeHtml(T('Generated {d} by {u}',{d:new Date().toLocaleString(),u:currentUsername}));
+  const logoEl=document.querySelector('#sidebar img.crest')||document.querySelector('img[data-logo]')||document.querySelector('img'),logo=logoEl?logoEl.src:'',gen=escapeHtml(T('Generated {d} by {u}',{d:new Date().toLocaleString(),u:currentUsername}));
   const head=`<header><img src="${logo}" alt=""><div><h1>SYSHHB IT Asset Inventory</h1><div class="meta">${escapeHtml(title)} · ${gen}</div></div></header>`;
   const css=`@page{size:A4;margin:25.4mm}
 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}html{background:#e9eeeb}
