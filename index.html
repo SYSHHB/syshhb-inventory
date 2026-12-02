@@ -1582,7 +1582,7 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
         <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap"><h3>Backups</h3><input id="bkNote" placeholder="Note (optional), e.g. before import" maxlength="40" aria-label="Backup note" style="flex:1;min-width:200px"><button class="btn primary" id="bkNow">Backup now</button><button class="btn sm" id="bkRefresh">Refresh</button></div>
         <div class="table-wrap"><table class="grid"><thead><tr id="bkHead" data-noi18n></tr></thead><tbody id="bkBody" data-noi18n></tbody></table>
           <div id="bkEmpty" class="empty-state" hidden>No backups yet. Click “Backup now”.</div></div>
-        <div class="small muted" style="padding:10px 14px">Backups are saved in the OneDrive folder “SYSHHB-IT-Inventory / backups”. Restoring replaces the asset list with the chosen backup; a safety backup of the current data is saved first, so a restore can be undone too. A backup is also saved automatically before every import.</div>
+        <div class="small muted" style="padding:10px 14px">Each backup contains everything: the asset list, handover and disposal forms, deleted items, the Location Map (rooms, room codes, class names for every year), requests, the audit logs, the user list, and all pictures and signed copies (copied inside OneDrive into a “…_files” folder next to the backup). Disposed assets are part of the asset list. They are saved in the OneDrive folder “SYSHHB-IT-Inventory / backups”. Restoring lets you choose “Assets only” or “Everything”; a safety backup of the current data is saved first, so a restore can be undone too. A backup is also saved automatically before every import.</div>
       </section>
 
       <section class="view card" data-view="trash" hidden>
@@ -2791,16 +2791,43 @@ graphStore.bread=async function(id){
   const m=await gfetch(`/drives/${this.driveId}/items/${id}`);if(!m.ok)throw httpErr(m,'Could not open the backup');
   const c=await fetch((await m.json())['@microsoft.graph.downloadUrl'],{cache:'no-store'});if(!c.ok)throw httpErr(c,'Could not download the backup');return c.json();
 };
+graphStore.attList=async function(){
+  let url=`/drives/${this.driveId}/items/${this.folderId}:/attachments:/children?$top=200&$select=id,name,file`,out=[];
+  while(url){const r=await gfetch(url);if(r.status===404)return out;if(!r.ok)throw httpErr(r,'Could not list the pictures');const j=await r.json();out.push(...(j.value||[]).filter(x=>x.file));const nx=j['@odata.nextLink'];url=nx?nx.replace(/^https:\/\/graph\.microsoft\.com\/v1\.0/,''):null}
+  return out;
+};
+graphStore.copyInto=async function(items,parentId,conflict){   /* server-side copy: nothing is downloaded or re-uploaded */
+  let ok=0,fail=0,i=0;
+  const worker=async()=>{while(i<items.length){const it=items[i++];try{const r=await gfetch(`/drives/${this.driveId}/items/${it.id}/copy`+(conflict?`?@microsoft.graph.conflictBehavior=${conflict}`:''),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({parentReference:{driveId:this.driveId,id:parentId},name:it.name})});if(r.status===202||r.ok)ok++;else if(r.status===409&&conflict==='fail')ok++;else fail++}catch(e){fail++}}};
+  await Promise.all(Array.from({length:6},worker));return {ok,fail};
+};
+graphStore.mkdir=async function(parentPath,name){
+  const r=await gfetch(parentPath+(parentPath.includes(':')?':/children':'/children'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,folder:{},'@microsoft.graph.conflictBehavior':'rename'})});
+  if(!r.ok)throw httpErr(r,'Could not create the backup folder');return r.json();
+};
+graphStore.bfolder=async function(name){const r=await gfetch(this.bdir()+'/'+encodeURIComponent(name));if(r.status===404)return null;if(!r.ok)throw httpErr(r);return r.json()};
 graphStore.bdel=async function(id){const r=await gfetch(`/drives/${this.driveId}/items/${id}`,{method:'DELETE'});if(!r.ok&&r.status!==404)throw httpErr(r,'Could not delete the backup')};
 
 async function createBackup(note){
   const now=new Date(),p=n=>String(n).padStart(2,'0');
   const ts=`${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}_${p(now.getHours())}-${p(now.getMinutes())}-${p(now.getSeconds())}`;
   const files={};
-  for(const [k,f] of [['handover',BP_FILE],['disposal',DP_FILE],['trash',TRASH_FILE]]){try{const r=await store.read(f);if(r)files[k]=r.data}catch(e){console.warn(e)}}
-  const payload={format:'SYSHHB_IT_ASSET_INVENTORY_BACKUP',version:3,createdAt:now.toISOString(),createdBy:currentUsername,note:note||'',assets,auditLogs:readAuditLogs(),files};
+  for(const [k,f] of [['handover',BP_FILE],['disposal',DP_FILE],['trash',TRASH_FILE],['map',MAP_YEARS_FILE],['mapAudit',MAP_AUDIT_FILE],['access',ACCESS_FILE],['requests',REQ_FILE]]){try{const r=await store.read(f);if(r)files[k]=r.data}catch(e){console.warn(e)}}
   const slug=String(note||'').toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30);
   const name=`backup_${ts}_${assets.length}-assets${slug?'_'+slug:''}.json`;
+  /* pictures and signed copies: copied inside OneDrive into a folder next to the backup file */
+  let pictures=null;
+  try{
+    const list=await store.attList();
+    if(list.length){
+      const fname=name.replace(/\.json$/i,'')+'_files';
+      const fo=await store.mkdir(store.bdir(),fname);
+      const res=await store.copyInto(list,fo.id,null);
+      pictures={folder:fo.name,files:list.length,copied:res.ok,failed:res.fail};
+      if(res.fail)toast(`${res.fail} picture file(s) could not be copied into the backup`,'warn',6000);
+    }
+  }catch(e){console.warn(e);toast('Pictures could not be included in this backup: '+e.message,'warn',7000)}
+  const payload={format:'SYSHHB_IT_ASSET_INVENTORY_BACKUP',version:5,createdAt:now.toISOString(),createdBy:currentUsername,note:note||'',assets,auditLogs:readAuditLogs(),files,pictures};
   await store.bput(name,JSON.stringify(payload));
   return name;
 }
@@ -2830,12 +2857,48 @@ async function restoreBackup(id){
     const j=await store.bread(id),list=Array.isArray(j)?j:Array.isArray(j.assets)?j.assets:null;
     if(!list){toast(T('This file is not a valid backup.'),'error');return}
     const inf=bkInfo(it);
-    const ok=await confirmDialog(T('Restore this backup?'),T('Restore {n} assets from {d}?\n\nThe current {c} assets will be replaced. A safety backup of the current data is saved first. Only the asset list is restored; audit logs and forms are not changed.',{n:fmtNum(list.length),d:inf.when.toLocaleString(),c:fmtNum(assets.length)}),T('Restore'),true);
-    if(!ok)return;
+    const bf=(j&&!Array.isArray(j)&&j.files)||{};
+    const extra=['handover','disposal','trash','map','requests'].filter(k=>bf[k]);
+    const pic=(j&&!Array.isArray(j)&&j.pictures&&j.pictures.folder)?j.pictures:null;
+    const labels={handover:'Handover forms',disposal:'Disposal forms',trash:'Deleted items',map:'Location Map (rooms, codes, class names)',requests:'Requests'};
+    if(pic)extra.push('pictures');labels.pictures=`Pictures & signed copies (${pic?pic.files:0} files)`;
+    let mode;
+    if(extra.length){
+      mode=await choiceDialog(T('Restore this backup?'),`Backup from ${inf.when.toLocaleString()}: ${list.length} assets + ${extra.map(k=>labels[k]).join(', ')}.\n\nThe current ${assets.length} assets will be replaced. A safety backup of the current data is saved first, so this can be undone. Audit logs and user access are never changed.\n\n“Everything” also replaces the forms and the Location Map with the versions in this backup, and puts back any picture or signed-copy file that is missing.`,[{label:T('Cancel'),value:null},{label:'Assets only',value:'assets'},{label:'Everything',value:'all',cls:'danger'}]);
+    }else{
+      mode=(await confirmDialog(T('Restore this backup?'),T('Restore {n} assets from {d}?\n\nThe current {c} assets will be replaced. A safety backup of the current data is saved first. Only the asset list is restored; audit logs and forms are not changed.',{n:fmtNum(list.length),d:inf.when.toLocaleString(),c:fmtNum(assets.length)}),T('Restore'),true))?'assets':null;
+    }
+    if(!mode)return;
     toast(T('Saving a safety backup first…'));
     await createBackup('before-restore');
     assets=list;ensureIds(assets);selectedAssets.clear();persist();
-    addAuditEvent('Backup restored',currentUsername,currentRole,{detail:`${list.length} assets from ${it.name}`});
+    let also='';
+    if(mode==='all'){
+      const put=async(f,d)=>{const et=await store.stat(f);const r=await store.write(f,d,et);return r};
+      const done=[];
+      for(const [k,f] of [['handover',BP_FILE],['disposal',DP_FILE],['trash',TRASH_FILE],['map',MAP_YEARS_FILE],['requests',REQ_FILE]]){
+        if(!bf[k])continue;
+        try{const r=await put(f,bf[k]);if(k==='map')mapEtag=r.etag;done.push(labels[k])}catch(err){console.error(err);toast('Could not restore '+labels[k]+': '+err.message,'error',7000)}
+      }
+      try{if(bf.handover)await bpLoad();if(bf.disposal)await dpLoad();if(bf.trash)await loadTrash()}catch(e){console.warn(e)}
+      try{const fw=$('mapAppFrame').contentWindow;if(fw&&fw.mapRefresh)fw.mapRefresh()}catch(e){}
+      if(pic){
+        try{
+          const fo=await store.bfolder(pic.folder);
+          if(!fo)toast('The picture folder of this backup was not found','warn',6000);
+          else{
+            const lr=await gfetch(`/drives/${store.driveId}/items/${fo.id}/children?$top=200&$select=id,name,file`);const lj=lr.ok?await lr.json():{value:[]};
+            const af=await store.meta('attachments').catch(()=>null);
+            let aid=af&&af.id;if(!aid){const mk=await store.mkdir(store.folderPath(),'attachments');aid=mk.id}
+            const items=(lj.value||[]).filter(x=>x.file);
+            const res=await store.copyInto(items,aid,'fail');
+            done.push(`pictures (${res.ok} files checked${res.fail?', '+res.fail+' failed':''})`);
+          }
+        }catch(err){console.error(err);toast('Could not restore pictures: '+err.message,'error',7000)}
+      }
+      also=done.length?' + '+done.join(', '):'';
+    }
+    addAuditEvent('Backup restored',currentUsername,currentRole,{detail:`${list.length} assets${also} from ${it.name}`});
     page=1;render();toast(T('Restored {n} assets',{n:fmtNum(list.length)}));
     renderBackups(true);
   }catch(e){console.error(e);toast(T('Restore failed: ')+e.message,'error',7000)}
@@ -2851,7 +2914,7 @@ $('bkRefresh').onclick=()=>renderBackups(true);
 $('bkBody').onclick=async e=>{
   const r=e.target.closest('[data-bk-restore]');if(r){restoreBackup(r.dataset.bkRestore);return}
   const d=e.target.closest('[data-bk-dl]');if(d){const it=bkItems.find(x=>x.id===d.dataset.bkDl);if(!it)return;try{const j=await store.bread(it.id);downloadFile(it.name,JSON.stringify(j,null,2))}catch(err){toast(err.message,'error',6000)}return}
-  const x=e.target.closest('[data-bk-del]');if(x){const it=bkItems.find(y=>y.id===x.dataset.bkDel);if(!it||!await confirmDialog(T('Delete this backup?'),it.name,T('Delete'),true))return;try{await store.bdel(it.id);bkItems=bkItems.filter(y=>y.id!==it.id);renderBackups(false);toast(T('Backup deleted'))}catch(err){toast(err.message,'error',6000)}}
+  const x=e.target.closest('[data-bk-del]');if(x){const it=bkItems.find(y=>y.id===x.dataset.bkDel);if(!it||!await confirmDialog(T('Delete this backup?'),it.name,T('Delete'),true))return;try{const pf=await store.bfolder(it.name.replace(/\.json$/i,'')+'_files').catch(()=>null);if(pf)await store.bdel(pf.id);await store.bdel(it.id);bkItems=bkItems.filter(y=>y.id!==it.id);renderBackups(false);toast(T('Backup deleted'))}catch(err){toast(err.message,'error',6000)}}
 };
 
 /* ---------- Disposed list -> Disposal Form (completes the disposal) ---------- */
