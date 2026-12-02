@@ -1417,6 +1417,9 @@ body.nav-open{overflow:hidden}
 .hero .actions .btn[data-view="audit"]::before{background:#BEF264!important}
 .hero .actions .btn[data-view="access"]::before{background:#CBD5E1!important}
 
+
+/* ---------- auto capital letters ---------- */
+input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([readonly]):not(:placeholder-shown),input[type=search]:not([readonly]):not(:placeholder-shown),input[type=tel]:not([readonly]):not(:placeholder-shown),textarea:not([readonly]):not(:placeholder-shown){text-transform:uppercase}
 </style>
 <body>
 <div class="auth-overlay loading" id="authOverlay"><div class="ml-hero"><header class="ml-top"><span class="ml-crest"><img data-logo alt=""></span><h1>SYSHHB IT Asset Inventory</h1></header><div class="ml-dates"><div class="ml-d"><b class="d1" id="alDay" data-noi18n>--</b><strong id="alMonth" data-noi18n></strong><small id="alGregL">Gregorian</small></div><div class="ml-d hj"><b class="d2" id="alHDay" data-noi18n>--</b><strong id="alHMonth" data-noi18n></strong><small>Hijri</small></div></div><div class="ml-row"><span class="ml-greet" id="alGreet" data-noi18n></span><span class="ml-clock" id="alClock" data-noi18n></span></div><p class="ml-tag">Manage IT assets, follow faults and handovers, and keep every record up to date in one place.</p></div><div class="ml-panel"><div class="ml-seg lang-seg" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="ms">Bahasa Melayu</button></div><div class="ml-card auth-card loading"><h2 class="ml-wel">Welcome</h2><p class="ml-sub">Sign in to continue</p><p class="ml-use">Use your school email (@syayasan.edu.bn) to view and manage the IT asset inventory.</p><button class="ml-go" id="msSignInBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#f25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7fba00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00a4ef"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#ffb900"/></svg><span>Sign in with Microsoft</span></button><p id="authStatus" data-noi18n role="status">Loading…</p><div class="ml-feat"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></i><span>Manage assets</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></i><span>Track faults</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></i><span>Forms &amp; reports</span></div></div><p class="ml-secure">Secure sign-in with your school Microsoft account</p><div class="ld-sub">Yayasan Sultan Haji Hassanal Bolkiah</div><div id="ldBox" hidden aria-hidden="true"><div id="ldThanks"></div><ul id="ldSteps" data-noi18n></ul></div><button class="btn" id="retryBtn" hidden onclick="location.reload()" style="margin-top:8px">Try again</button></div></div><div id="splash" role="status" aria-live="polite"><div class="sp-in"><div class="sp-logo"><span class="sp-halo"></span><span class="sp-arc"></span><img data-logo alt=""></div><h1 class="sp-title">SYSHHB IT Asset Inventory</h1><p class="sp-org">Yayasan Sultan Haji Hassanal Bolkiah</p><div class="sp-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="ldFill"></i></div><p class="sp-txt" id="ldPct" data-noi18n>Loading… 0%</p><p class="sp-sub">Thank you for your patience.</p></div></div></div>
@@ -1488,6 +1491,7 @@ body.nav-open{overflow:hidden}
           <button class="btn sm" id="clearFilters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Clear filters</button>
           <button class="btn sm" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Export view</button>
           <button class="btn sm" id="selectedReportBtn" data-noi18n><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Selected report (0)</button>
+          <button class="btn sm" id="selectedTableBtn" data-noi18n title="All selected assets in one table"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>Selected table (0)</button>
           <label class="btn sm entry-ok" for="importFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>Import</label><input id="importFile" type="file" accept=".xlsx,.xls,.csv,.json" hidden>
           <button class="btn sm entry-ok" id="templateBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Bulk template</button>
         </div>
@@ -1990,7 +1994,7 @@ const MS={
 '📥 The online inventory is empty. Go to':'📥 Inventori dalam talian kosong. Pergi ke','Inventory → Import':'Inventori → Import','and choose your latest Excel or JSON backup.':'dan pilih sandaran Excel atau JSON terkini anda.',
 // inventory
 'All types':'Semua jenis','All sub-types':'Semua sub-jenis','All schools':'Semua sekolah','All statuses':'Semua status','All locations':'Semua lokasi','All ownership':'Semua pemilikan','(Not set)':'(Tidak ditetapkan)','Not set':'Tidak ditetapkan',
-'Rows':'Baris','Clear filters':'Kosongkan penapis','Export view':'Eksport paparan','Import':'Import','Bulk template':'Templat pukal','Filters':'Penapis','Filters ({n})':'Penapis ({n})','Selected report ({n})':'Laporan terpilih ({n})',
+'Rows':'Baris','Clear filters':'Kosongkan penapis','Export view':'Eksport paparan','Import':'Import','Bulk template':'Templat pukal','Filters':'Penapis','Filters ({n})':'Penapis ({n})','Selected report ({n})':'Laporan terpilih ({n})','Selected table ({n})':'Jadual terpilih ({n})','Selected Assets Table · {n} asset(s)':'Jadual Aset Terpilih · {n} aset','Columns':'Lajur','All columns':'Semua lajur','Default columns':'Lajur asal','One by one report':'Laporan satu demi satu','Font size':'Saiz tulisan',
 'Asset tag':'Tag aset','Type':'Jenis','Brand / model':'Jenama / model','Serial no.':'No. siri','Serial':'No. siri','School':'Sekolah','Location':'Lokasi','Assigned to':'Pengguna','Status':'Status','Warranty':'Waranti',
 'No assets match these filters.':'Tiada aset sepadan dengan penapis ini.','{n} of {t} assets':'{n} daripada {t} aset','Showing {a}–{b} of {t}':'Memaparkan {a}–{b} daripada {t}','No results':'Tiada keputusan',
 'Search: “{q}”':'Carian: “{q}”','Active / in use':'Aktif / digunakan','Warranty expired':'Waranti tamat','Remove filter':'Buang penapis','Select page':'Pilih halaman','Select':'Pilih',
@@ -2203,6 +2207,7 @@ function renderTable(){
   const nums=[];for(let i=1;i<=pages;i++){if(i===1||i===pages||Math.abs(i-page)<=1)nums.push(i);else if(nums[nums.length-1]!=='…')nums.push('…')}
   $('pages').innerHTML=`<button class="pg" data-pg="${page-1}" ${page<=1?'disabled':''}>‹</button>`+nums.map(n=>n==='…'?'<span class="small muted" style="padding:6px 4px">…</span>':`<button class="pg ${n===page?'on':''}" data-pg="${n}">${n}</button>`).join('')+`<button class="pg" data-pg="${page+1}" ${page>=pages?'disabled':''}>›</button>`;
   $('selectedReportBtn').lastChild.textContent=T('Selected report ({n})',{n:selectedAssets.size});
+  $('selectedTableBtn').lastChild.textContent=T('Selected table ({n})',{n:selectedAssets.size});
   $('navCountInv').textContent=fmtNum(assets.length);
 }
 
@@ -2302,7 +2307,7 @@ function flFormOpen(eid){
 }
 function flSave(){
   const id=drawerId,a=byId(id);if(!a||!flCanAdd())return;const box=document.querySelector('.fl-form');const eid=box.dataset.eid;
-  const date=$('flDate').value,issue=$('flIssue').value.trim(),cost=parseFloat($('flCost').value),fixed=$('flFixed').value;
+  const date=$('flDate').value,issue=$('flIssue').value.trim().toUpperCase(),cost=parseFloat($('flCost').value),fixed=$('flFixed').value;
   if(!date){toast(T('Enter the date it became faulty.'),'warn');return}
   if(fixed&&fixed<date){toast(T('Fixed date cannot be before the reported date.'),'warn');return}
   const log=flLog(a).map(x=>({...x}));
@@ -2404,11 +2409,11 @@ function openModal(id=null){
 }
 function closeModal(){if(window.closeCombos)closeCombos();$('assetModal').classList.remove('open')}
 async function saveAsset(e){
-  e.preventDefault();const obj={};FIELDS.forEach((k,i)=>{const el=$('f'+i);obj[k]=el?el.value.trim():''});if(obj['PO No.']===PO_PREFIX||obj['PO No.']===PO_PREFIX.replace(/-$/,''))obj['PO No.']='';if(obj['Asset Tag']===TAG_PREFIX||obj['Asset Tag']===TAG_PREFIX.replace(/\/$/,''))obj['Asset Tag']='';
+  e.preventDefault();const obj={};FIELDS.forEach((k,i)=>{const el=$('f'+i);obj[k]=el?(/^Warranty /.test(k)?el.value.trim():el.value.trim().toUpperCase()):''});if(obj['PO No.']===PO_PREFIX||obj['PO No.']===PO_PREFIX.replace(/-$/,''))obj['PO No.']='';if(obj['Asset Tag']===TAG_PREFIX||obj['Asset Tag']===TAG_PREFIX.replace(/\/$/,''))obj['Asset Tag']='';
   const w=warrantyDetails(obj['Warranty Start Date'],obj['Warranty Period']);if(w.end){obj['Warranty End Date']=w.end;obj['Warranty Remaining']=w.remaining}else{const cur=editId?byId(editId):null;obj['Warranty End Date']=cur?val(cur,'Warranty End Date'):'';obj['Warranty Remaining']=cur?val(cur,'Warranty Remaining'):''}
   if(obj['Serial Number']){const dup=assets.find(a=>a._id!==editId&&norm(a['Serial Number'])===norm(obj['Serial Number']));if(dup&&!await confirmDialog(T('Duplicate serial number'),T('Serial {s} is already used by {t} ({l}).\nSave anyway?',{s:obj['Serial Number'],t:val(dup,'Asset Tag')||T('another asset'),l:val(dup,'Location')||T('no location')}),T('Save anyway')))return}
   if(editId!==null&&currentRole!=='admin'){
-    const cur=byId(editId)||{},changes={};FIELDS.forEach(k=>{if(k==='Warranty Remaining')return;if(val(cur,k)!==clean(obj[k]).trim())changes[k]={from:val(cur,k),to:clean(obj[k]).trim()}});
+    const cur=byId(editId)||{},changes={};FIELDS.forEach(k=>{if(k==='Warranty Remaining')return;if(val(cur,k).toUpperCase()!==clean(obj[k]).trim().toUpperCase())changes[k]={from:val(cur,k),to:clean(obj[k]).trim()}});
     if(!Object.keys(changes).length){toast(T('No changes to request.'),'warn');return}
     try{await addRequest({type:'edit',assetId:editId,assetTag:val(cur,'Asset Tag')||val(cur,'Serial Number'),assetType:val(cur,'Asset Type'),changes});addAuditEvent('Edit requested',currentUsername,currentRole,{detail:val(cur,'Asset Tag')||val(cur,'Serial Number'),assetId:editId});closeModal();toast(T('Request sent to admin for approval'));openDrawer(editId)}catch(err){toast(T('Could not send the request: ')+err.message,'error',6000)}
     return;
@@ -2664,6 +2669,38 @@ tr.sec td{cursor:pointer;user-select:none}tr.sec td::after{content:" ▾";float:
 @media screen{body.one .sheet:not(.cur){display:none}body.he tr.empty{display:none}tr.hid{display:none}}
 @media print{.rtools,.chips{display:none!important}tr.hid,tr.empty{display:table-row!important}.sheet{display:block!important}tr.sec td::after{content:""!important}}
 `,extra:assetReportExtra(list)})};
+
+function selectedTableReport(list){
+  list=sortList(list.slice());
+  const DEF=['Asset Tag','Asset Type','Brand','Model','Serial Number','Location','Room Code','Assigned User','IP Address','Status','Warranty End Date'];
+  const cell=(a,k)=>{let v=val(a,k);if(k==='Warranty Start Date'||k==='Warranty End Date')v=formatDisplayDate(toISO(v))||v;return rEsc(v)};
+  const thead=`<th class="cn">${T('No.')}</th>`+FIELDS.map((k,i)=>`<th data-c="${i}">${escapeHtml(T(k))}</th>`).join('');
+  const rows=list.map((a,n)=>`<tr><td class="cn">${n+1}</td>${FIELDS.map((k,i)=>`<td data-c="${i}">${cell(a,k)}</td>`).join('')}</tr>`).join('');
+  const body=`<div class="summary"><div class="tile">${T('Total assets')}<strong>${list.length}</strong></div></div><table class="tbl" id="selTbl"><thead><tr>${thead}</tr></thead><tbody>${rows}</tbody></table>`;
+  const def=FIELDS.map((k,i)=>DEF.includes(k)?i:-1).filter(i=>i>=0);
+  const extra=`<style id="colcss"></style><div class="rtools" id="rt"><b style="font:700 9.5pt Segoe UI;color:#006b45">${escapeHtml(T('Columns'))}:</b>${FIELDS.map((k,i)=>`<label><input type="checkbox" data-c="${i}"> ${escapeHtml(T(k))}</label>`).join('')}<button id="bAll">${escapeHtml(T('All columns'))}</button><button id="bDef">${escapeHtml(T('Default columns'))}</button><button id="bOne">${escapeHtml(T('One by one report'))}</button></div>
+<script type="application/json" id="rd">${rptJson({def})}<\/script>
+<script>(function(){var D=JSON.parse(document.getElementById('rd').textContent),rt=document.getElementById('rt'),bar=document.querySelector('.bar'),st=document.getElementById('colcss'),cbs=[].slice.call(rt.querySelectorAll('input[data-c]'));
+bar.parentNode.insertBefore(rt,bar.nextSibling);
+function ap(){var h=[],on=0;cbs.forEach(function(c){if(c.checked)on++;else h.push('[data-c="'+c.dataset.c+'"]')});st.textContent=(h.length?h.join(',')+'{display:none!important}':'')+'#selTbl{font-size:'+(on>18?'5.5pt':on>14?'6.5pt':on>10?'7.5pt':on>7?'8.5pt':'9.5pt')+'}'}
+function setDef(){cbs.forEach(function(c){c.checked=D.def.indexOf(+c.dataset.c)>=0});ap()}
+cbs.forEach(function(c){c.onchange=ap});
+document.getElementById('bAll').onclick=function(){cbs.forEach(function(c){c.checked=true});ap()};
+document.getElementById('bDef').onclick=setDef;
+document.getElementById('bOne').onclick=function(){try{window.opener.document.getElementById('selectedReportBtn').click()}catch(e){}};
+setDef();})();<\/script>`;
+  openReportWindow(T('Selected Assets Table · {n} asset(s)',{n:list.length}),body,{extra,css:`
+@page{size:A4 landscape;margin:10mm}
+.sheet{width:297mm;max-width:100%;min-height:0;padding:10mm}
+.summary{margin:6px 0}
+table.tbl{table-layout:auto;width:100%}table.tbl th,table.tbl td{padding:3px 5px}table.tbl th{white-space:normal}
+th.cn,td.cn{width:26px;text-align:center}
+table.tbl tbody tr:nth-child(even) td{background:#f6faf8}
+.rtools{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;max-width:297mm;margin:0 auto 12px;padding:0 4px}.rtools label{font:600 9pt "Segoe UI",Arial;color:#18382b;background:#fff;border:1px solid #bcd6c6;border-radius:14px;padding:3px 9px;cursor:pointer}.rtools button{font:600 9.5pt "Segoe UI",Arial;border:1px solid #bcd6c6;background:#fff;color:#006b45;border-radius:20px;padding:5px 12px;cursor:pointer}.rtools button:hover{background:#eaf6ee}
+@media print{.rtools{display:none!important}.sheet{width:auto;padding:0}thead{display:table-header-group}}
+`});
+}
+$('selectedTableBtn').onclick=()=>{const list=assets.filter(a=>selectedAssets.has(a._id));if(!list.length){toast(T('Tick one or more assets in the table first.'),'warn');return}selectedTableReport(list)};
 
 function interactiveOverallBody(){
   const active=assets.filter(isActive).length,att=assets.filter(needsAttention).length;
@@ -2951,7 +2988,7 @@ function renderBorang(){
 
 /* ---------- editor ---------- */
 function bpItemRow(it,i){return `<div class="bp-item"><span class="bp-bil">${i+1}</span><textarea rows="2" data-bp-f="peralatan" placeholder="${T('Equipment (brand, model, notes)')}">${escapeHtml(it.peralatan||'')}</textarea><input data-bp-f="siri" value="${escapeHtml(it.siri||'')}" placeholder="${T('Serial number')}"><button type="button" class="icon-btn" data-bp-rm="${i}" aria-label="Remove">✕</button></div>`}
-function bpReadItems(){return [...document.querySelectorAll('#bpItems .bp-item')].map(r=>({peralatan:r.querySelector('[data-bp-f=peralatan]').value.trim(),siri:r.querySelector('[data-bp-f=siri]').value.trim()}))}
+function bpReadItems(){return [...document.querySelectorAll('#bpItems .bp-item')].map(r=>({peralatan:r.querySelector('[data-bp-f=peralatan]').value.trim().toUpperCase(),siri:r.querySelector('[data-bp-f=siri]').value.trim().toUpperCase()}))}
 function bpRenderItems(items){$('bpItems').innerHTML=items.map(bpItemRow).join('');$('bpItemWarn').hidden=items.length<=4}
 function bpOpen(id,dup){
   if(!bpCanEdit())return;const src=id?bpForms.find(f=>f.id===id):null;const f=src?JSON.parse(JSON.stringify(src)):bpBlank();
@@ -2965,7 +3002,7 @@ function bpOpen(id,dup){
   $('bpPick').hidden=true;$('bpPickQ').value='';$('bpModal').classList.add('open');setTimeout(()=>$('bp_nama').focus(),50);
 }
 function bpCollect(){
-  const g=k=>$('bp_'+k).value.trim();
+  const g=k=>$('bp_'+k).value.trim().toUpperCase();
   return {nama:g('nama'),jawatan:g('jawatan'),bahagian:g('bahagian'),jenis:{laptop:$('bp_j_laptop').checked,komputer:$('bp_j_komputer').checked,printer:$('bp_j_printer').checked},lainLain:g('lainLain'),
     perkhidmatan:(document.querySelector('[name=bp_perk]:checked')||{}).value||'',items:bpReadItems().filter((it,i,a)=>it.peralatan||it.siri||i<1)};
 }
@@ -3330,7 +3367,7 @@ function dpItemRow(it,i){
   const a=it.aid?byId(it.aid):null,stale=a&&!dpIsDispose(a);
   return `<div class="dp-item${stale?' stale':''}" data-aid="${escapeHtml(it.aid||'')}" data-tag="${escapeHtml(it.tag||'')}"${stale?` title="${escapeHtml(T('This asset is no longer Faulty / To Dispose'))}"`:''}><span class="bp-bil">${i+1}</span><input data-dp-f="ket" value="${escapeHtml(it.ket||'')}" placeholder="${T('Description (brand, model)')}"><input data-dp-f="siri" value="${escapeHtml(it.siri||'')}" placeholder="${T('Serial number')}"><input data-dp-f="catatan" value="${escapeHtml(it.catatan||'')}" placeholder="${T('Remarks / location')}"><button type="button" class="icon-btn" data-dp-rm="${i}" aria-label="Remove">✕</button>
 <details class="dp-more"><summary>${T('More columns')}${it.tag?` · ${escapeHtml(it.tag)}`:''}</summary><div class="dp-more-g"><input data-dp-f="rujukan" value="${escapeHtml(it.rujukan||'')}" placeholder="Rujukan Projek/Tender"><input data-dp-f="tarikh" value="${escapeHtml(it.tarikh||'')}" placeholder="Tarikh Dibeli"><input data-dp-f="jumlah" value="${escapeHtml(it.jumlah||'')}" placeholder="Jumlah (Unit)"><input data-dp-f="pembekal" value="${escapeHtml(it.pembekal||'')}" placeholder="Nama pembekal"><input data-dp-f="harga" value="${escapeHtml(it.harga||'')}" placeholder="Harga/Unit (B$)"></div></details></div>`}
-function dpReadItems(){return [...document.querySelectorAll('#dpItems .dp-item')].map(r=>{const o={aid:r.dataset.aid||undefined,tag:r.dataset.tag||undefined};r.querySelectorAll('[data-dp-f]').forEach(el=>o[el.dataset.dpF]=el.value.trim());return o})}
+function dpReadItems(){return [...document.querySelectorAll('#dpItems .dp-item')].map(r=>{const o={aid:r.dataset.aid||undefined,tag:r.dataset.tag||undefined};r.querySelectorAll('[data-dp-f]').forEach(el=>o[el.dataset.dpF]=el.value.trim().toUpperCase());return o})}
 function dpRenderItems(items){$('dpItems').innerHTML=items.map(dpItemRow).join('');$('dpItemCount').textContent=items.length}
 function dpOpen(id,dup){
   if(!dpCanEdit())return;const src=id?dpForms.find(f=>f.id===id):null;const f=src?JSON.parse(JSON.stringify(src)):dpBlank();
@@ -3342,8 +3379,8 @@ function dpOpen(id,dup){
   $('dpPick').hidden=true;$('dpPickQ').value='';$('dpModal').classList.add('open');setTimeout(()=>$('dp_nama').focus(),50);
 }
 function dpCollect(){
-  const g=k=>$('dp_'+k).value.trim();
-  return {jenis:$('dp_jenis').value,nama:g('nama'),rujukan:g('rujukan'),tarikhBeli:g('tarikhBeli'),hargaBeli:g('hargaBeli'),nilaiSemasa:g('nilaiSemasa'),lokasi:g('lokasi'),sebab:$('dp_sebab').value.replace(/\s+$/,''),pegawai:g('pegawai'),ketua:g('ketua'),status:$('dp_status').value,
+  const g=k=>$('dp_'+k).value.trim().toUpperCase();
+  return {jenis:$('dp_jenis').value,nama:g('nama'),rujukan:g('rujukan'),tarikhBeli:g('tarikhBeli'),hargaBeli:g('hargaBeli'),nilaiSemasa:g('nilaiSemasa'),lokasi:g('lokasi'),sebab:$('dp_sebab').value.replace(/\s+$/,'').toUpperCase(),pegawai:g('pegawai'),ketua:g('ketua'),status:$('dp_status').value,
     items:dpReadItems().filter((it,i)=>it.ket||it.siri||it.catatan||it.aid||i<1)};
 }
 async function dpSave(e){
@@ -3607,6 +3644,21 @@ $('trashRefreshBtn').onclick=()=>loadTrash().then(renderTrash);
  day();setInterval(day,60000);
  var sb=$("sbSearch");if(sb)sb.addEventListener("click",function(){document.body.classList.remove("nav-open");var q=$("globalSearch");if(q){q.focus();q.scrollIntoView({block:"center"})}});
  document.addEventListener("keydown",function(e){if(e.key==="Escape")document.body.classList.remove("nav-open")});
+})();
+
+/* ---------- auto capital letters: every typed/pasted/picked text value becomes UPPERCASE ---------- */
+(function(){
+ var SKIP={email:1,password:1,url:1,number:1,date:1,time:1,"datetime-local":1,month:1,week:1,file:1,checkbox:1,radio:1,range:1,color:1,hidden:1,button:1,submit:1,reset:1,image:1};
+ document.addEventListener("input",function(e){
+  var el=e.target;if(!el||!el.tagName)return;
+  var tn=el.tagName;if(tn!=="INPUT"&&tn!=="TEXTAREA")return;
+  if(tn==="INPUT"&&SKIP[(el.type||"text").toLowerCase()])return;
+  if(el.readOnly||el.disabled||el.hasAttribute("data-keepcase")||e.isComposing)return;
+  var v=el.value,u=v.toUpperCase();if(v===u)return;
+  var a=null,b=null;try{a=el.selectionStart;b=el.selectionEnd}catch(_){}
+  el.value=u;
+  try{if(a!==null)el.setSelectionRange(a,b)}catch(_){}
+ },true);
 })();
 </script>
 </body></html>
