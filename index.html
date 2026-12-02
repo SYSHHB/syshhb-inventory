@@ -1442,6 +1442,7 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
       <button type="button" class="btn nav-go nav-item entry-ok" data-view="requests" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M20%206%209%2017l-5-5%27%2F%3E%3C%2Fsvg%3E')">Requests<span class="count" id="navCountReq" hidden>0</span></button>
       <button type="button" class="btn nav-go nav-item admin-only" data-view="trash" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%206h18M8%206V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v2M19%206l-1%2014a2%202%200%200%201-2%202H8a2%202%200%200%201-2-2L5%206%27%2F%3E%3C%2Fsvg%3E')">Deleted Assets<span class="count" id="trashCount" hidden>0</span></button>
       <button type="button" class="btn nav-go nav-item admin-only" data-view="audit" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%206h13M8%2012h13M8%2018h13M3%206h.01M3%2012h.01M3%2018h.01%27%2F%3E%3C%2Fsvg%3E')">Audit Logs</button>
+      <button type="button" class="btn nav-go nav-item admin-only" data-view="backups" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cellipse%20cx%3D%2712%27%20cy%3D%275%27%20rx%3D%279%27%20ry%3D%273%27%2F%3E%3Cpath%20d%3D%27M3%205v14c0%201.66%204.03%203%209%203s9-1.34%209-3V5M3%2012c0%201.66%204.03%203%209%203s9-1.34%209-3%27%2F%3E%3C%2Fsvg%3E')">Backups</button>
       <button type="button" class="btn nav-go nav-item admin-only" data-view="access" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M17%2021v-2a4%204%200%200%200-4-4H5a4%204%200%200%200-4%204v2%27%2F%3E%3Ccircle%20cx%3D%279%27%20cy%3D%277%27%20r%3D%274%27%2F%3E%3Cpath%20d%3D%27M23%2021v-2a4%204%200%200%200-3-3.87M16%203.13a4%204%200%200%201%200%207.75%27%2F%3E%3C%2Fsvg%3E')">Manage Access</button>
     <div class="nav-foot side-foot" id="navFoot"><div class="user-chip"><div class="avatar" id="avatar">?</div><div class="who"><b id="userName" data-noi18n>Not signed in</b><span id="roleBadge" data-noi18n>—</span></div></div><span id="syncStatus" data-state="ok" data-noi18n>Offline</span><button type="button" class="btn nav-go side-refresh" id="refreshBtn" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M23%204v6h-6M1%2020v-6h6%27%2F%3E%3Cpath%20d%3D%27M3.5%209a9%209%200%200%201%2014.9-3.4L23%2010M1%2014l4.6%204.4A9%209%200%200%200%2020.5%2015%27%2F%3E%3C%2Fsvg%3E')"><span>Refresh</span></button></div></nav></div></aside>
 <div class="wrap main">
@@ -1568,10 +1569,17 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
 
       <!-- DELETED ASSETS -->
       <section class="view card" data-view="disposed" hidden>
-        <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap"><h3>Disposed Assets</h3><input id="dispSearch" placeholder="Search disposed assets…" aria-label="Search disposed assets" style="flex:1;min-width:200px"><span class="small muted" id="dispCount" data-noi18n></span></div>
+        <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap"><h3>Disposed Assets</h3><input id="dispSearch" placeholder="Search disposed assets…" aria-label="Search disposed assets" style="flex:1;min-width:200px"><span class="small muted" id="dispCount" data-noi18n></span><button type="button" class="btn sm danger" id="dispMoveSel" data-noi18n hidden>Move selected to Dispose Form (0)</button></div>
         <div class="table-wrap"><table class="grid" id="dispTable"><thead><tr id="dispHead" data-noi18n></tr></thead><tbody id="dispBody" data-noi18n></tbody></table>
           <div id="dispEmpty" class="empty-state" hidden>No disposed assets. Set an asset's Status to “To Dispose” and it will appear here.</div></div>
         <div class="small muted" style="padding:10px 14px">An asset moves here when its Status contains “Dispose”. Use “Move back” (or change the Status to anything else) to return it to the live Inventory.</div>
+      </section>
+
+      <section class="view card" data-view="backups" hidden>
+        <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap"><h3>Backups</h3><input id="bkNote" placeholder="Note (optional), e.g. before import" maxlength="40" aria-label="Backup note" style="flex:1;min-width:200px"><button class="btn primary" id="bkNow">Backup now</button><button class="btn sm" id="bkRefresh">Refresh</button></div>
+        <div class="table-wrap"><table class="grid"><thead><tr id="bkHead" data-noi18n></tr></thead><tbody id="bkBody" data-noi18n></tbody></table>
+          <div id="bkEmpty" class="empty-state" hidden>No backups yet. Click “Backup now”.</div></div>
+        <div class="small muted" style="padding:10px 14px">Backups are saved in the OneDrive folder “SYSHHB-IT-Inventory / backups”. Restoring replaces the asset list with the chosen backup; a safety backup of the current data is saved first, so a restore can be undone too. A backup is also saved automatically before every import.</div>
       </section>
 
       <section class="view card" data-view="trash" hidden>
@@ -2004,7 +2012,7 @@ const MS={
 '📥 The online inventory is empty. Go to':'📥 Inventori dalam talian kosong. Pergi ke','Inventory → Import':'Inventori → Import','and choose your latest Excel or JSON backup.':'dan pilih sandaran Excel atau JSON terkini anda.',
 // inventory
 'All types':'Semua jenis','All sub-types':'Semua sub-jenis','All schools':'Semua sekolah','All statuses':'Semua status','All locations':'Semua lokasi','All ownership':'Semua pemilikan','(Not set)':'(Tidak ditetapkan)','Not set':'Tidak ditetapkan',
-'Rows':'Baris','Clear filters':'Kosongkan penapis','Export view':'Eksport paparan','Import':'Import','Bulk template':'Templat pukal','Filters':'Penapis','Filters ({n})':'Penapis ({n})','Selected report ({n})':'Laporan terpilih ({n})','Selected table ({n})':'Jadual terpilih ({n})','Disposed Assets':'Aset Dilupuskan','Assets with a Dispose status, kept apart from the live inventory':'Aset berstatus lupus, diasingkan daripada inventori aktif','Search disposed assets…':'Cari aset dilupuskan…','Move back':'Pindah semula','Move back to live assets?':'Pindah semula ke aset aktif?','Choose the new status for {t}. It will leave the Disposed list.':'Pilih status baharu untuk {t}. Ia akan keluar daripada senarai dilupuskan.','Moved to the Disposed Assets list':'Dipindahkan ke senarai Aset Dilupuskan','{t} moved back to live assets':'{t} dipindahkan semula ke aset aktif','{n} disposed assets':'{n} aset dilupuskan','View':'Lihat','Selected Assets Table · {n} asset(s)':'Jadual Aset Terpilih · {n} aset','Columns':'Lajur','All columns':'Semua lajur','Default columns':'Lajur asal','One by one report':'Laporan satu demi satu','Font size':'Saiz tulisan',
+'Rows':'Baris','Clear filters':'Kosongkan penapis','Export view':'Eksport paparan','Import':'Import','Bulk template':'Templat pukal','Filters':'Penapis','Filters ({n})':'Penapis ({n})','Selected report ({n})':'Laporan terpilih ({n})','Selected table ({n})':'Jadual terpilih ({n})','Disposed Assets':'Aset Dilupuskan','Move to Dispose Form':'Pindah ke Borang Penghapusan','Move selected to Dispose Form ({n})':'Pindah pilihan ke Borang Penghapusan ({n})','Move to Dispose Form?':'Pindah ke Borang Penghapusan?','{n} asset(s) moved to Disposal Form {f} and removed from inventory':'{n} aset dipindahkan ke Borang Penghapusan {f} dan dikeluarkan daripada inventori','Save copies of the inventory to OneDrive and restore any of them':'Simpan salinan inventori ke OneDrive dan pulihkan mana-mana satu','Backup now':'Sandar sekarang','Note (optional), e.g. before import':'Nota (pilihan), cth. sebelum import','Restore this backup?':'Pulihkan sandaran ini?','Backup saved to OneDrive':'Sandaran disimpan ke OneDrive','Could not save the backup: ':'Tidak dapat menyimpan sandaran: ','Date':'Tarikh','Note':'Nota','Size':'Saiz','By':'Oleh','Download':'Muat turun','Assets with a Dispose status, kept apart from the live inventory':'Aset berstatus lupus, diasingkan daripada inventori aktif','Search disposed assets…':'Cari aset dilupuskan…','Move back':'Pindah semula','Move back to live assets?':'Pindah semula ke aset aktif?','Choose the new status for {t}. It will leave the Disposed list.':'Pilih status baharu untuk {t}. Ia akan keluar daripada senarai dilupuskan.','Moved to the Disposed Assets list':'Dipindahkan ke senarai Aset Dilupuskan','{t} moved back to live assets':'{t} dipindahkan semula ke aset aktif','{n} disposed assets':'{n} aset dilupuskan','View':'Lihat','Selected Assets Table · {n} asset(s)':'Jadual Aset Terpilih · {n} aset','Columns':'Lajur','All columns':'Semua lajur','Default columns':'Lajur asal','One by one report':'Laporan satu demi satu','Font size':'Saiz tulisan',
 'Asset tag':'Tag aset','Type':'Jenis','Brand / model':'Jenama / model','Serial no.':'No. siri','Serial':'No. siri','School':'Sekolah','Location':'Lokasi','Assigned to':'Pengguna','Status':'Status','Warranty':'Waranti',
 'No assets match these filters.':'Tiada aset sepadan dengan penapis ini.','{n} of {t} assets':'{n} daripada {t} aset','Showing {a}–{b} of {t}':'Memaparkan {a}–{b} daripada {t}','No results':'Tiada keputusan',
 'Search: “{q}”':'Carian: “{q}”','Active / in use':'Aktif / digunakan','Warranty expired':'Waranti tamat','Remove filter':'Buang penapis','Select page':'Pilih halaman','Select':'Pilih',
@@ -2090,7 +2098,8 @@ function periodLabel(p){const m=String(p).match(/^(\d+)\s*Years?$/i);if(!m)retur
 const PERIODS=['1 Month','3 Months','6 Months','9 Months','1 Year','2 Years','3 Years','4 Years','5 Years'];
 const PERIOD_MONTHS={'1 Month':1,'3 Months':3,'6 Months':6,'9 Months':9,'1 Year':12,'2 Years':24,'3 Years':36,'4 Years':48,'5 Years':60};
 const FILTER_IDS=['typeFilter','subtypeFilter','brandFilter','ageFilter','userTypeFilter','schoolFilter','statusFilter','locationFilter','ownershipFilter'];
-const VIEWS={dashboard:['Dashboard','Overview of all IT assets'],inventory:['Inventory','Search, filter and manage asset records'],warranty:['Warranty & Alerts','Warranties ending soon and assets that need attention'],map:['Location Map','Floor plan and room finder'],reports:['Reports & Export','Printable reports, Excel export and backups'],audit:['Audit Logs','Sign-ins and changes by every user'],access:['Manage Access','Add users and choose Admin or View access'],requests:['Requests','Edit and delete requests that need admin approval'],borang:['Handover Form','IT equipment handover forms (BTM-02 V.2)'],disposal:['Disposal Form','Disposal requests (Borang 1) for Faulty and To Dispose assets'],trash:['Deleted Assets','Restore assets that were deleted'],disposed:['Disposed Assets','Assets with a Dispose status, kept apart from the live inventory']};
+const dispSel=new Set();
+const VIEWS={dashboard:['Dashboard','Overview of all IT assets'],inventory:['Inventory','Search, filter and manage asset records'],warranty:['Warranty & Alerts','Warranties ending soon and assets that need attention'],map:['Location Map','Floor plan and room finder'],reports:['Reports & Export','Printable reports, Excel export and backups'],audit:['Audit Logs','Sign-ins and changes by every user'],access:['Manage Access','Add users and choose Admin or View access'],requests:['Requests','Edit and delete requests that need admin approval'],borang:['Handover Form','IT equipment handover forms (BTM-02 V.2)'],disposal:['Disposal Form','Disposal requests (Borang 1) for Faulty and To Dispose assets'],trash:['Deleted Assets','Restore assets that were deleted'],backups:['Backups','Save copies of the inventory to OneDrive and restore any of them'],disposed:['Disposed Assets','Assets with a Dispose status, kept apart from the live inventory']};
 let assets=[], page=1, pageSize=25, sortKey='Asset Tag', sortDir=1, selectedAssets=new Set(), quick='', charts={}, editId=null, currentView='dashboard', drawerId=null, drawerList=[], wTab='soon', activeSessionId=null;
 
 const $=id=>document.getElementById(id);
@@ -2469,6 +2478,7 @@ async function importFile(file){
     if(!cleaned.length){toast(T('No asset rows found in that file.'),'error');return}
     const mode=await choiceDialog(T('Import assets'),T('Found {n} records in “{s}”.\n\nReplace the whole inventory, or append these records to the current {c}?'+(currentRole==='admin'?'':''),{n:fmtNum(cleaned.length),s:src,c:fmtNum(assets.length)}),currentRole==='admin'?[{label:T('Cancel'),value:null},{label:T('Replace all'),value:'replace',cls:'danger'},{label:T('Append'),value:'append',cls:'primary'}]:[{label:T('Cancel'),value:null},{label:T('Append'),value:'append',cls:'primary'}]);
     if(!mode)return;
+    try{if(assets.length){toast(T('Saving a safety backup first…'));await createBackup('before-import')}}catch(e){console.warn(e);toast(T('Safety backup could not be saved; continuing with the import.'),'warn',5000)}
     assets=mode==='replace'?cleaned:assets.concat(cleaned);selectedAssets.clear();persist();
     addAuditEvent('Import',currentUsername,currentRole,{detail:`${cleaned.length} records from ${file.name} (${mode})`});
     page=1;render();toast(T('Imported {n} records',{n:fmtNum(cleaned.length)}));
@@ -2574,7 +2584,7 @@ function renderAudit(){const logs=filteredAudit();$('auditTableBody').innerHTML=
 
 /* ---------- views & render ---------- */
 function showView(v){
-  if(!VIEWS[v]||((v==='audit'||v==='access')&&currentRole!=='admin')||(v==='requests'&&currentRole==='viewer'))v='dashboard';currentView=v;document.body.dataset.view=v;if(drawerId)closeDrawer();if(v!=='map'&&$('planWrap').classList.contains('max'))planMax(false);
+  if(!VIEWS[v]||((v==='audit'||v==='access'||v==='backups')&&currentRole!=='admin')||(v==='requests'&&currentRole==='viewer'))v='dashboard';currentView=v;document.body.dataset.view=v;if(drawerId)closeDrawer();if(v!=='map'&&$('planWrap').classList.contains('max'))planMax(false);
   document.querySelectorAll('section.view').forEach(s=>s.hidden=s.dataset.view!==v);
   document.querySelectorAll('.nav-item[data-view],.bottom-nav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
   $('viewTitle').textContent=T(VIEWS[v][0]);$('viewSub').textContent=T(VIEWS[v][1]);document.body.classList.remove('nav-open');
@@ -2584,6 +2594,7 @@ function showView(v){
   if(v==='access')renderAccess(true);
   if(v==='borang'){renderBorang();bpLoad().then(renderBorang)}
   if(v==='disposal'){renderDisposal();dpLoad().then(()=>{renderDisposal();dpRunAuto(false)})}
+  if(v==='backups')renderBackups(true);
   if(v==='disposed')$('dispSearch').value='';
   if(v==='trash'){renderTrash();loadTrash().then(renderTrash)}
   if(v==='requests'){renderRequests();loadRequests().then(renderRequests)}
@@ -2723,13 +2734,16 @@ function renderDisposed(){
   const q=norm($('dispSearch').value);
   const list=all.filter(a=>!q||FIELDS.some(k=>norm(a[k]).includes(q))).sort((a,b)=>val(a,'Asset Tag').localeCompare(val(b,'Asset Tag'),undefined,{numeric:true,sensitivity:'base'}));
   drawerList=list.map(a=>a._id);
-  const act=currentRole!=='viewer';
-  $('dispHead').innerHTML=`<th>${T('No.')}</th><th></th>`+FIELDS.map(k=>`<th>${escapeHtml(T(k))}</th>`).join('');
+  const act=currentRole!=='viewer',adm=currentRole==='admin';
+  const ids=new Set(list.map(a=>a._id));[...dispSel].forEach(id=>{if(!ids.has(id))dispSel.delete(id)});
+  $('dispHead').innerHTML=(adm?`<th><input type="checkbox" id="dispAll" aria-label="Select all" ${list.length&&list.every(a=>dispSel.has(a._id))?'checked':''}></th>`:'')+`<th>${T('No.')}</th><th></th>`+FIELDS.map(k=>`<th>${escapeHtml(T(k))}</th>`).join('');
   const cell=(a,k)=>{let v=val(a,k);if(k==='Warranty Start Date'||k==='Warranty End Date')v=formatDisplayDate(toISO(v))||v;return `<td data-label="${escapeHtml(T(k))}"${k==='Remarks'?' class="wrap"':''}>${escapeHtml(v||'—')}</td>`};
-  $('dispBody').innerHTML=list.map((a,n)=>`<tr data-id="${escapeHtml(a._id)}"><td>${n+1}</td><td style="white-space:nowrap"><button type="button" class="btn sm" data-disp-view="${escapeHtml(a._id)}">${T('View')}</button>${act?` <button type="button" class="btn sm primary" data-disp-back="${escapeHtml(a._id)}">${T('Move back')}</button>`:''}</td>${FIELDS.map(k=>cell(a,k)).join('')}</tr>`).join('');
+  $('dispBody').innerHTML=list.map((a,n)=>`<tr data-id="${escapeHtml(a._id)}">${adm?`<td><input type="checkbox" data-disp-sel="${escapeHtml(a._id)}" ${dispSel.has(a._id)?'checked':''} aria-label="Select"></td>`:''}<td>${n+1}</td><td style="white-space:nowrap"><button type="button" class="btn sm" data-disp-view="${escapeHtml(a._id)}">${T('View')}</button>${adm?` <button type="button" class="btn sm danger" data-disp-form="${escapeHtml(a._id)}">${T('Move to Dispose Form')}</button>`:''}${act?` <button type="button" class="btn sm primary" data-disp-back="${escapeHtml(a._id)}">${T('Move back')}</button>`:''}</td>${FIELDS.map(k=>cell(a,k)).join('')}</tr>`).join('');
   $('dispEmpty').hidden=list.length>0;
   $('dispCount').textContent=T('{n} disposed assets',{n:fmtNum(list.length)});
+  dispSelUpdate();
 }
+function dispSelUpdate(){const b=$('dispMoveSel');if(!b)return;b.hidden=currentRole!=='admin'||!dispSel.size;b.textContent=T('Move selected to Dispose Form ({n})',{n:dispSel.size})}
 async function restoreFromDispose(id){
   const a=byId(id);if(!a||currentRole==='viewer')return;
   const tag=val(a,'Asset Tag')||val(a,'Serial Number')||T('This asset');
@@ -2745,11 +2759,127 @@ async function restoreFromDispose(id){
   render();toast(T('{t} moved back to live assets',{t:tag}));
 }
 $('dispSearch').oninput=()=>renderDisposed();
+$('dispHead').onclick=e=>{const a=e.target.closest('#dispAll');if(!a)return;const l=assets.filter(isDisposed);l.forEach(x=>a.checked?dispSel.add(x._id):dispSel.delete(x._id));renderDisposed()};
+$('dispMoveSel').onclick=()=>dpMoveToForm([...dispSel]);
 $('dispBody').onclick=e=>{
+  const sc=e.target.closest('[data-disp-sel]');if(sc){sc.checked?dispSel.add(sc.dataset.dispSel):dispSel.delete(sc.dataset.dispSel);dispSelUpdate();return}
+  const mf=e.target.closest('[data-disp-form]');if(mf){dpMoveToForm([mf.dataset.dispForm]);return}
   const b=e.target.closest('[data-disp-back]');if(b){restoreFromDispose(b.dataset.dispBack);return}
   const v=e.target.closest('[data-disp-view]');if(v){openDrawer(v.dataset.dispView,drawerList);return}
   const tr=e.target.closest('tr[data-id]');if(tr)openDrawer(tr.dataset.id,drawerList);
 };
+
+/* ---------- Backups (saved in the OneDrive inventory folder, sub-folder "backups") ---------- */
+graphStore.bdir=function(){return `/drives/${this.driveId}/items/${this.folderId}:/backups`};
+graphStore.blist=async function(){
+  const r=await gfetch(this.bdir()+':/children?$top=200');
+  if(r.status===404)return [];if(!r.ok)throw httpErr(r,'Could not list the backups');
+  return ((await r.json()).value||[]).filter(x=>x.file&&/\.json$/i.test(x.name));
+};
+graphStore.bput=async function(name,text){
+  const blob=new Blob([text],{type:'application/json'});
+  if(blob.size<=3.5*1024*1024){const r=await gfetch(this.bdir()+'/'+encodeURIComponent(name)+':/content?@microsoft.graph.conflictBehavior=rename',{method:'PUT',headers:{'Content-Type':'application/json'},body:blob});if(!r.ok)throw httpErr(r,'Could not save the backup');return}
+  const sres=await gfetch(this.bdir()+'/'+encodeURIComponent(name)+':/createUploadSession',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item:{'@microsoft.graph.conflictBehavior':'rename'}})});if(!sres.ok)throw httpErr(sres,'Could not start the backup upload');
+  const url=(await sres.json()).uploadUrl,CH=320*1024*10;
+  for(let st=0;st<blob.size;st+=CH){const en=Math.min(st+CH,blob.size),r=await fetch(url,{method:'PUT',headers:{'Content-Range':`bytes ${st}-${en-1}/${blob.size}`},body:blob.slice(st,en)});if(!r.ok&&r.status!==202)throw httpErr(r,'Backup upload failed')}
+};
+graphStore.bread=async function(id){
+  const m=await gfetch(`/drives/${this.driveId}/items/${id}`);if(!m.ok)throw httpErr(m,'Could not open the backup');
+  const c=await fetch((await m.json())['@microsoft.graph.downloadUrl'],{cache:'no-store'});if(!c.ok)throw httpErr(c,'Could not download the backup');return c.json();
+};
+graphStore.bdel=async function(id){const r=await gfetch(`/drives/${this.driveId}/items/${id}`,{method:'DELETE'});if(!r.ok&&r.status!==404)throw httpErr(r,'Could not delete the backup')};
+
+async function createBackup(note){
+  const now=new Date(),p=n=>String(n).padStart(2,'0');
+  const ts=`${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}_${p(now.getHours())}-${p(now.getMinutes())}-${p(now.getSeconds())}`;
+  const files={};
+  for(const [k,f] of [['handover',BP_FILE],['disposal',DP_FILE],['trash',TRASH_FILE]]){try{const r=await store.read(f);if(r)files[k]=r.data}catch(e){console.warn(e)}}
+  const payload={format:'SYSHHB_IT_ASSET_INVENTORY_BACKUP',version:3,createdAt:now.toISOString(),createdBy:currentUsername,note:note||'',assets,auditLogs:readAuditLogs(),files};
+  const slug=String(note||'').toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30);
+  const name=`backup_${ts}_${assets.length}-assets${slug?'_'+slug:''}.json`;
+  await store.bput(name,JSON.stringify(payload));
+  return name;
+}
+let bkItems=[],bkBusy=false;
+function bkInfo(it){
+  const m=it.name.match(/^backup_(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})_(\d+)-assets(?:_(.*))?\.json$/i);
+  if(!m)return {when:new Date(it.lastModifiedDateTime),count:'—',note:it.name};
+  return {when:new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]),count:m[7],note:(m[8]||'').replace(/-/g,' ')};
+}
+function bkSize(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+function renderBackups(reload){
+  if(currentView!=='backups')return;
+  const draw=()=>{
+    $('bkHead').innerHTML=['Date','Note','Assets','Size','By','']. map(h=>`<th>${h?escapeHtml(T(h)):''}</th>`).join('');
+    const rows=bkItems.map(it=>({it,i:bkInfo(it)})).sort((a,b)=>b.i.when-a.i.when);
+    $('bkBody').innerHTML=rows.map(({it,i})=>`<tr><td data-label="${T('Date')}" style="white-space:nowrap">${escapeHtml(i.when.toLocaleString())}</td><td data-label="${T('Note')}">${escapeHtml(i.note||'—')}</td><td data-label="${T('Assets')}">${escapeHtml(i.count)}</td><td data-label="${T('Size')}">${bkSize(it.size||0)}</td><td data-label="${T('By')}">${escapeHtml((it.lastModifiedBy&&it.lastModifiedBy.user&&it.lastModifiedBy.user.displayName)||'—')}</td><td style="white-space:nowrap"><button type="button" class="btn sm danger" data-bk-restore="${escapeHtml(it.id)}">${T('Restore')}</button> <button type="button" class="btn sm" data-bk-dl="${escapeHtml(it.id)}">${T('Download')}</button> <button type="button" class="btn sm" data-bk-del="${escapeHtml(it.id)}">${T('Delete')}</button></td></tr>`).join('');
+    $('bkEmpty').hidden=rows.length>0;
+  };
+  if(!reload){draw();return}
+  $('bkBody').innerHTML='';$('bkEmpty').hidden=true;$('bkHead').innerHTML=`<th>${T('Loading…')}</th>`;
+  store.blist().then(l=>{bkItems=l;draw()}).catch(e=>{console.error(e);bkItems=[];draw();toast(T('Could not list the backups')+': '+e.message,'error',6000)});
+}
+async function restoreBackup(id){
+  const it=bkItems.find(x=>x.id===id);if(!it||currentRole!=='admin'||bkBusy)return;
+  bkBusy=true;
+  try{
+    const j=await store.bread(id),list=Array.isArray(j)?j:Array.isArray(j.assets)?j.assets:null;
+    if(!list){toast(T('This file is not a valid backup.'),'error');return}
+    const inf=bkInfo(it);
+    const ok=await confirmDialog(T('Restore this backup?'),T('Restore {n} assets from {d}?\n\nThe current {c} assets will be replaced. A safety backup of the current data is saved first. Only the asset list is restored; audit logs and forms are not changed.',{n:fmtNum(list.length),d:inf.when.toLocaleString(),c:fmtNum(assets.length)}),T('Restore'),true);
+    if(!ok)return;
+    toast(T('Saving a safety backup first…'));
+    await createBackup('before-restore');
+    assets=list;ensureIds(assets);selectedAssets.clear();persist();
+    addAuditEvent('Backup restored',currentUsername,currentRole,{detail:`${list.length} assets from ${it.name}`});
+    page=1;render();toast(T('Restored {n} assets',{n:fmtNum(list.length)}));
+    renderBackups(true);
+  }catch(e){console.error(e);toast(T('Restore failed: ')+e.message,'error',7000)}
+  finally{bkBusy=false}
+}
+$('bkNow').onclick=async()=>{
+  if(bkBusy)return;bkBusy=true;const b=$('bkNow');b.disabled=true;
+  try{await createBackup($('bkNote').value.trim());$('bkNote').value='';toast(T('Backup saved to OneDrive'));renderBackups(true)}
+  catch(e){console.error(e);toast(T('Could not save the backup: ')+e.message,'error',7000)}
+  finally{bkBusy=false;b.disabled=false}
+};
+$('bkRefresh').onclick=()=>renderBackups(true);
+$('bkBody').onclick=async e=>{
+  const r=e.target.closest('[data-bk-restore]');if(r){restoreBackup(r.dataset.bkRestore);return}
+  const d=e.target.closest('[data-bk-dl]');if(d){const it=bkItems.find(x=>x.id===d.dataset.bkDl);if(!it)return;try{const j=await store.bread(it.id);downloadFile(it.name,JSON.stringify(j,null,2))}catch(err){toast(err.message,'error',6000)}return}
+  const x=e.target.closest('[data-bk-del]');if(x){const it=bkItems.find(y=>y.id===x.dataset.bkDel);if(!it||!await confirmDialog(T('Delete this backup?'),it.name,T('Delete'),true))return;try{await store.bdel(it.id);bkItems=bkItems.filter(y=>y.id!==it.id);renderBackups(false);toast(T('Backup deleted'))}catch(err){toast(err.message,'error',6000)}}
+};
+
+/* ---------- Disposed list -> Disposal Form (completes the disposal) ---------- */
+async function dpMoveToForm(ids){
+  if(currentRole!=='admin'){toast(T('Only an admin can complete a disposal.'),'warn');return}
+  const list=ids.map(byId).filter(Boolean);if(!list.length)return;
+  if(dpBusy){toast(T('Please wait a moment and try again.'),'warn');return}
+  const tags=list.slice(0,3).map(a=>val(a,'Asset Tag')||val(a,'Serial Number')||'?').join(', ')+(list.length>3?` +${list.length-3}`:'');
+  if(!await confirmDialog(T('Move to Dispose Form?'),T('{n} asset(s) ({t}) will be added to the Disposal Form (grouped by type) as Disposed and removed from the inventory.\nYou can still restore them from Disposal Form → Verify disposal.',{n:list.length,t:tags}),T('Move to Dispose Form'),true))return;
+  dpBusy=true;
+  try{
+    if(!dpLoaded)await dpLoad();
+    const idset=new Set(list.map(a=>a._id)),now=new Date().toISOString(),groups=new Map(),made=[];
+    list.forEach(a=>{const [k,n]=dpTypeOf(a),key=k==='lain'?k+'|'+n:k;if(!groups.has(key))groups.set(key,{k,n,as:[]});groups.get(key).as.push(a)});
+    await dpUpdate(l=>{
+      l.forEach(f=>{if(f.status!=='disposed'&&f.items)f.items=f.items.filter(i=>!(i.aid&&idset.has(i.aid)))});
+      l=l.filter(f=>!(f.auto&&f.status!=='disposed'&&!(f.items||[]).some(i=>i.ket||i.siri||i.aid)));
+      groups.forEach(g=>{
+        const items=g.as.sort((x,y)=>val(x,'Location').localeCompare(val(y,'Location'))||val(x,'Asset Tag').localeCompare(val(y,'Asset Tag'))).map(a=>({...dpItemFrom(a),snap:JSON.stringify(a)}));
+        const no=l.reduce((m,x)=>Math.max(m,x.no||0),0)+1,m=dpMeta(items);
+        l.push({id:newId(),no,...dpBlank(g.k),nama:g.k==='lain'?g.n:dpTypeName(g.k),lokasi:m.lokasi,tarikhBeli:m.tarikhBeli,items,status:'disposed',disposedAt:now,disposedBy:currentUsername,createdAt:now,createdBy:currentUsername,updatedAt:now,updatedBy:currentUsername});
+        made.push('#'+no);
+      });
+      return l;
+    });
+    assets=assets.filter(a=>!idset.has(a._id));idset.forEach(id=>{selectedAssets.delete(id);dispSel.delete(id)});persist();
+    addAuditEvent('Assets disposed',currentUsername,currentRole,{detail:T('{n} asset(s) disposed · {f}',{n:list.length,f:made.join(', ')}).slice(0,200)});
+    render();if(currentView==='disposal')renderDisposal();
+    toast(T('{n} asset(s) moved to Disposal Form {f} and removed from inventory',{n:list.length,f:made.join(', ')}),'ok',7000);
+  }catch(e){console.error(e);toast(e.message,'error',7000)}
+  finally{dpBusy=false}
+}
 
 function interactiveOverallBody(){
   const active=assets.filter(isActive).length,att=assets.filter(needsAttention).length;
