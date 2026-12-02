@@ -1420,6 +1420,8 @@ body.nav-open{overflow:hidden}
 
 /* ---------- auto capital letters ---------- */
 input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([readonly]):not(:placeholder-shown),input[type=search]:not([readonly]):not(:placeholder-shown),input[type=tel]:not([readonly]):not(:placeholder-shown),textarea:not([readonly]):not(:placeholder-shown){text-transform:uppercase}
+
+#dispTable td,#dispTable th{white-space:nowrap}#dispTable td.wrap{white-space:normal;min-width:220px}#dispTable tbody tr{cursor:pointer}
 </style>
 <body>
 <div class="auth-overlay loading" id="authOverlay"><div class="ml-hero"><header class="ml-top"><span class="ml-crest"><img data-logo alt=""></span><h1>SYSHHB IT Asset Inventory</h1></header><div class="ml-dates"><div class="ml-d"><b class="d1" id="alDay" data-noi18n>--</b><strong id="alMonth" data-noi18n></strong><small id="alGregL">Gregorian</small></div><div class="ml-d hj"><b class="d2" id="alHDay" data-noi18n>--</b><strong id="alHMonth" data-noi18n></strong><small>Hijri</small></div></div><div class="ml-row"><span class="ml-greet" id="alGreet" data-noi18n></span><span class="ml-clock" id="alClock" data-noi18n></span></div><p class="ml-tag">Manage IT assets, follow faults and handovers, and keep every record up to date in one place.</p></div><div class="ml-panel"><div class="ml-seg lang-seg" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="ms">Bahasa Melayu</button></div><div class="ml-card auth-card loading"><h2 class="ml-wel">Welcome</h2><p class="ml-sub">Sign in to continue</p><p class="ml-use">Use your school email (@syayasan.edu.bn) to view and manage the IT asset inventory.</p><button class="ml-go" id="msSignInBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#f25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7fba00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00a4ef"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#ffb900"/></svg><span>Sign in with Microsoft</span></button><p id="authStatus" data-noi18n role="status">Loading…</p><div class="ml-feat"><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></i><span>Manage assets</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></i><span>Track faults</span></div><div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg></i><span>Forms &amp; reports</span></div></div><p class="ml-secure">Secure sign-in with your school Microsoft account</p><div class="ld-sub">Yayasan Sultan Haji Hassanal Bolkiah</div><div id="ldBox" hidden aria-hidden="true"><div id="ldThanks"></div><ul id="ldSteps" data-noi18n></ul></div><button class="btn" id="retryBtn" hidden onclick="location.reload()" style="margin-top:8px">Try again</button></div></div><div id="splash" role="status" aria-live="polite"><div class="sp-in"><div class="sp-logo"><span class="sp-halo"></span><span class="sp-arc"></span><img data-logo alt=""></div><h1 class="sp-title">SYSHHB IT Asset Inventory</h1><p class="sp-org">Yayasan Sultan Haji Hassanal Bolkiah</p><div class="sp-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="ldFill"></i></div><p class="sp-txt" id="ldPct" data-noi18n>Loading… 0%</p><p class="sp-sub">Thank you for your patience.</p></div></div></div>
@@ -1435,6 +1437,7 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
       <button type="button" class="btn nav-go nav-item" data-view="map" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m1%206%207-3%208%203%207-3v15l-7%203-8-3-7%203z%27%2F%3E%3Cpath%20d%3D%27M8%203v15M16%206v15%27%2F%3E%3C%2Fsvg%3E')">Location Map</button>
       <button type="button" class="btn nav-go nav-item" data-view="borang" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%272%27%20width%3D%278%27%20height%3D%274%27%20rx%3D%271%27%2F%3E%3Cpath%20d%3D%27M9%2012h6M9%2016h6%27%2F%3E%3C%2Fsvg%3E')">Handover Form</button>
       <button type="button" class="btn nav-go nav-item" data-view="disposal" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%206h18M8%206V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v2M19%206l-1%2014a2%202%200%200%201-2%202H8a2%202%200%200%201-2-2L5%206%27%2F%3E%3C%2Fsvg%3E')">Disposal Form</button>
+      <button type="button" class="btn nav-go nav-item" data-view="disposed" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M21%208v13H3V8M1%203h22v5H1zM10%2012h4%27%2F%3E%3C%2Fsvg%3E')">Disposed Assets<span class="count" id="navCountDisp" hidden>0</span></button>
       <button type="button" class="btn nav-go nav-item" data-view="reports" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8z%27%2F%3E%3Cpath%20d%3D%27M14%202v6h6M8%2013h8M8%2017h8%27%2F%3E%3C%2Fsvg%3E')">Reports &amp; Export</button>
       <button type="button" class="btn nav-go nav-item entry-ok" data-view="requests" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M20%206%209%2017l-5-5%27%2F%3E%3C%2Fsvg%3E')">Requests<span class="count" id="navCountReq" hidden>0</span></button>
       <button type="button" class="btn nav-go nav-item admin-only" data-view="trash" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%206h18M8%206V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v2M19%206l-1%2014a2%202%200%200%201-2%202H8a2%202%200%200%201-2-2L5%206%27%2F%3E%3C%2Fsvg%3E')">Deleted Assets<span class="count" id="trashCount" hidden>0</span></button>
@@ -1564,6 +1567,13 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
       </section>
 
       <!-- DELETED ASSETS -->
+      <section class="view card" data-view="disposed" hidden>
+        <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap"><h3>Disposed Assets</h3><input id="dispSearch" placeholder="Search disposed assets…" aria-label="Search disposed assets" style="flex:1;min-width:200px"><span class="small muted" id="dispCount" data-noi18n></span></div>
+        <div class="table-wrap"><table class="grid" id="dispTable"><thead><tr id="dispHead" data-noi18n></tr></thead><tbody id="dispBody" data-noi18n></tbody></table>
+          <div id="dispEmpty" class="empty-state" hidden>No disposed assets. Set an asset's Status to “To Dispose” and it will appear here.</div></div>
+        <div class="small muted" style="padding:10px 14px">An asset moves here when its Status contains “Dispose”. Use “Move back” (or change the Status to anything else) to return it to the live Inventory.</div>
+      </section>
+
       <section class="view card" data-view="trash" hidden>
         <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--line)"><h3>Deleted Assets</h3><button class="btn sm" id="trashRefreshBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg>Refresh</button></div>
         <div id="trashList" data-noi18n></div>
@@ -1994,7 +2004,7 @@ const MS={
 '📥 The online inventory is empty. Go to':'📥 Inventori dalam talian kosong. Pergi ke','Inventory → Import':'Inventori → Import','and choose your latest Excel or JSON backup.':'dan pilih sandaran Excel atau JSON terkini anda.',
 // inventory
 'All types':'Semua jenis','All sub-types':'Semua sub-jenis','All schools':'Semua sekolah','All statuses':'Semua status','All locations':'Semua lokasi','All ownership':'Semua pemilikan','(Not set)':'(Tidak ditetapkan)','Not set':'Tidak ditetapkan',
-'Rows':'Baris','Clear filters':'Kosongkan penapis','Export view':'Eksport paparan','Import':'Import','Bulk template':'Templat pukal','Filters':'Penapis','Filters ({n})':'Penapis ({n})','Selected report ({n})':'Laporan terpilih ({n})','Selected table ({n})':'Jadual terpilih ({n})','Selected Assets Table · {n} asset(s)':'Jadual Aset Terpilih · {n} aset','Columns':'Lajur','All columns':'Semua lajur','Default columns':'Lajur asal','One by one report':'Laporan satu demi satu','Font size':'Saiz tulisan',
+'Rows':'Baris','Clear filters':'Kosongkan penapis','Export view':'Eksport paparan','Import':'Import','Bulk template':'Templat pukal','Filters':'Penapis','Filters ({n})':'Penapis ({n})','Selected report ({n})':'Laporan terpilih ({n})','Selected table ({n})':'Jadual terpilih ({n})','Disposed Assets':'Aset Dilupuskan','Assets with a Dispose status, kept apart from the live inventory':'Aset berstatus lupus, diasingkan daripada inventori aktif','Search disposed assets…':'Cari aset dilupuskan…','Move back':'Pindah semula','Move back to live assets?':'Pindah semula ke aset aktif?','Choose the new status for {t}. It will leave the Disposed list.':'Pilih status baharu untuk {t}. Ia akan keluar daripada senarai dilupuskan.','Moved to the Disposed Assets list':'Dipindahkan ke senarai Aset Dilupuskan','{t} moved back to live assets':'{t} dipindahkan semula ke aset aktif','{n} disposed assets':'{n} aset dilupuskan','View':'Lihat','Selected Assets Table · {n} asset(s)':'Jadual Aset Terpilih · {n} aset','Columns':'Lajur','All columns':'Semua lajur','Default columns':'Lajur asal','One by one report':'Laporan satu demi satu','Font size':'Saiz tulisan',
 'Asset tag':'Tag aset','Type':'Jenis','Brand / model':'Jenama / model','Serial no.':'No. siri','Serial':'No. siri','School':'Sekolah','Location':'Lokasi','Assigned to':'Pengguna','Status':'Status','Warranty':'Waranti',
 'No assets match these filters.':'Tiada aset sepadan dengan penapis ini.','{n} of {t} assets':'{n} daripada {t} aset','Showing {a}–{b} of {t}':'Memaparkan {a}–{b} daripada {t}','No results':'Tiada keputusan',
 'Search: “{q}”':'Carian: “{q}”','Active / in use':'Aktif / digunakan','Warranty expired':'Waranti tamat','Remove filter':'Buang penapis','Select page':'Pilih halaman','Select':'Pilih',
@@ -2080,7 +2090,7 @@ function periodLabel(p){const m=String(p).match(/^(\d+)\s*Years?$/i);if(!m)retur
 const PERIODS=['1 Month','3 Months','6 Months','9 Months','1 Year','2 Years','3 Years','4 Years','5 Years'];
 const PERIOD_MONTHS={'1 Month':1,'3 Months':3,'6 Months':6,'9 Months':9,'1 Year':12,'2 Years':24,'3 Years':36,'4 Years':48,'5 Years':60};
 const FILTER_IDS=['typeFilter','subtypeFilter','brandFilter','ageFilter','userTypeFilter','schoolFilter','statusFilter','locationFilter','ownershipFilter'];
-const VIEWS={dashboard:['Dashboard','Overview of all IT assets'],inventory:['Inventory','Search, filter and manage asset records'],warranty:['Warranty & Alerts','Warranties ending soon and assets that need attention'],map:['Location Map','Floor plan and room finder'],reports:['Reports & Export','Printable reports, Excel export and backups'],audit:['Audit Logs','Sign-ins and changes by every user'],access:['Manage Access','Add users and choose Admin or View access'],requests:['Requests','Edit and delete requests that need admin approval'],borang:['Handover Form','IT equipment handover forms (BTM-02 V.2)'],disposal:['Disposal Form','Disposal requests (Borang 1) for Faulty and To Dispose assets'],trash:['Deleted Assets','Restore assets that were deleted']};
+const VIEWS={dashboard:['Dashboard','Overview of all IT assets'],inventory:['Inventory','Search, filter and manage asset records'],warranty:['Warranty & Alerts','Warranties ending soon and assets that need attention'],map:['Location Map','Floor plan and room finder'],reports:['Reports & Export','Printable reports, Excel export and backups'],audit:['Audit Logs','Sign-ins and changes by every user'],access:['Manage Access','Add users and choose Admin or View access'],requests:['Requests','Edit and delete requests that need admin approval'],borang:['Handover Form','IT equipment handover forms (BTM-02 V.2)'],disposal:['Disposal Form','Disposal requests (Borang 1) for Faulty and To Dispose assets'],trash:['Deleted Assets','Restore assets that were deleted'],disposed:['Disposed Assets','Assets with a Dispose status, kept apart from the live inventory']};
 let assets=[], page=1, pageSize=25, sortKey='Asset Tag', sortDir=1, selectedAssets=new Set(), quick='', charts={}, editId=null, currentView='dashboard', drawerId=null, drawerList=[], wTab='soon', activeSessionId=null;
 
 const $=id=>document.getElementById(id);
@@ -2092,7 +2102,7 @@ function val(a,k){return clean(a[k]).trim()}
 function csvSafe(v){const s=String(v??'');return /^[=+\-@\t\r]/.test(s)?"'"+s:s}
 function escapeHtml(s){return clean(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function unique(k){return [...new Set(assets.map(a=>val(a,k)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}))}
-function countBy(k,list=assets){const o={};list.forEach(a=>{const x=val(a,k)||'Not set';o[x]=(o[x]||0)+1});return o}
+function countBy(k,list=liveAssets()){const o={};list.forEach(a=>{const x=val(a,k)||'Not set';o[x]=(o[x]||0)+1});return o}
 function debounce(fn,ms=200){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}}
 function fmtNum(n){return Number(n).toLocaleString()}
 function byId(id){return assets.find(a=>a._id===id)}
@@ -2101,6 +2111,7 @@ function byId(id){return assets.find(a=>a._id===id)}
 const RX_ACTIVE=/active|in use|working|operational|good/i, RX_ATT=/repair|fault|missing|pending|check|verify|broken|damage/i;
 function statusClass(s){const n=norm(s);if(!n)return 'plain';if(/fault|missing|broken|damage/.test(n))return 'bad';if(/repair|pending|check|verify/.test(n))return 'warn';if(RX_ACTIVE.test(n))return 'ok';if(/storage|spare|stock/.test(n))return 'info';return 'plain'}
 function badge(s){return `<span class="pill ${statusClass(s)}">${escapeHtml(s||T('Not set'))}</span>`}
+const DISPOSED_RX=/dispos/i;function isDisposed(a){return DISPOSED_RX.test(val(a,'Status'))}function liveAssets(){return assets.filter(a=>!isDisposed(a))}
 const isActive=a=>RX_ACTIVE.test(val(a,'Status')), needsAttention=a=>RX_ATT.test(val(a,'Status'));
 function toISO(v){
   const s=clean(v).trim();if(!s)return '';
@@ -2158,6 +2169,7 @@ const QUICK={active:'Active / in use',attention:'Needs attention',expiring:'Warr
 function filtered(){
   const q=norm($('search').value),fs=FILTER_IDS.map(id=>[$(id).dataset.field,$(id).value]).filter(x=>x[1]);
   return assets.filter(a=>{
+    if(isDisposed(a))return false;
     if(q&&!FIELDS.some(k=>norm(a[k]).includes(q)))return false;
     for(const [k,v] of fs){if(k==='Age'){if(ageKey(a)!==v)return false;continue}if(v==='__none__'?val(a,k):val(a,k)!==v)return false}
     if(quick==='active'&&!isActive(a))return false;
@@ -2202,13 +2214,13 @@ function renderTable(){
   $('tableHead').innerHTML=`<th style="width:38px"><input type="checkbox" id="selectPage" aria-label="${T('Select page')}" ${allOn?'checked':''}></th>`+COLS.map(c=>`<th class="sortable ${sortKey===c.k?'sorted':''}" data-sort="${c.k}">${escapeHtml(T(c.label))}<span class="arrow">${sortKey===c.k?(sortDir===1?'▲':'▼'):'↕'}</span></th>`).join('');
   $('tableBody').innerHTML=shown.map(a=>`<tr data-id="${escapeHtml(a._id)}" class="${selectedAssets.has(a._id)?'selected':''}"><td class="cb"><input type="checkbox" data-select-asset="${escapeHtml(a._id)}" ${selectedAssets.has(a._id)?'checked':''} aria-label="Select"></td>${COLS.map(c=>`<td class="${c.cls||''}${c.hideM?' hide-m':''}" ${c.cls==='tag'?'':`data-label="${escapeHtml(T(c.m||c.label))}"`} title="${escapeHtml(c.html?'':val(a,c.k))}">${c.html?c.html(a):escapeHtml(val(a,c.k)||'—')}${c.sub&&val(a,c.sub)?`<span class="sub">${escapeHtml(val(a,c.sub))}</span>`:''}</td>`).join('')}</tr>`).join('');
   $('empty').hidden=shown.length>0;
-  $('resultCount').innerHTML=T('{n} of {t} assets',{n:`<b>${fmtNum(list.length)}</b>`,t:fmtNum(assets.length)});
+  $('resultCount').innerHTML=T('{n} of {t} assets',{n:`<b>${fmtNum(list.length)}</b>`,t:fmtNum(liveAssets().length)});
   $('pageInfo').textContent=list.length?T('Showing {a}–{b} of {t}',{a:start+1,b:Math.min(start+pageSize,list.length),t:fmtNum(list.length)}):T('No results');
   const nums=[];for(let i=1;i<=pages;i++){if(i===1||i===pages||Math.abs(i-page)<=1)nums.push(i);else if(nums[nums.length-1]!=='…')nums.push('…')}
   $('pages').innerHTML=`<button class="pg" data-pg="${page-1}" ${page<=1?'disabled':''}>‹</button>`+nums.map(n=>n==='…'?'<span class="small muted" style="padding:6px 4px">…</span>':`<button class="pg ${n===page?'on':''}" data-pg="${n}">${n}</button>`).join('')+`<button class="pg" data-pg="${page+1}" ${page>=pages?'disabled':''}>›</button>`;
   $('selectedReportBtn').lastChild.textContent=T('Selected report ({n})',{n:selectedAssets.size});
   $('selectedTableBtn').lastChild.textContent=T('Selected table ({n})',{n:selectedAssets.size});
-  $('navCountInv').textContent=fmtNum(assets.length);
+  $('navCountInv').textContent=fmtNum(liveAssets().length);
 }
 
 /* ---------- dashboard ---------- */
@@ -2223,7 +2235,7 @@ function chart(id,type,labels,data,{horizontal=false,colors=null,field=null}={})
       onClick:(e,els,c)=>{if(els.length&&field){const l=c.data.labels[els[0].index];applyFilter(field,l===T('Not set')?'Not set':l)}}}});
 }
 function renderDashboard(){
-  const total=assets.length,active=assets.filter(isActive).length,att=assets.filter(needsAttention),ws=assets.map(wInfo);
+  const LV=liveAssets(),total=LV.length,active=LV.filter(isActive).length,att=LV.filter(needsAttention),ws=LV.map(wInfo);
   const exp=ws.filter(w=>w.key==='soon30'||w.key==='soon90').length,expired=ws.filter(w=>w.key==='expired').length;
   $('kTotal').textContent=fmtNum(total);$('kActive').textContent=fmtNum(active);$('kActivePct').textContent=total?T('{p}% of all assets',{p:Math.round(active/total*100)}):'—';
   $('kAttention').textContent=fmtNum(att.length);$('kExpiring').textContent=fmtNum(exp);$('kExpired').textContent=T('{n} already expired',{n:fmtNum(expired)});
@@ -2243,7 +2255,7 @@ function timeAgo(t){const s=(Date.now()-new Date(t))/1000;if(s<60)return T('just
 
 /* ---------- warranty view ---------- */
 const WTABS=[['soon','Expiring ≤ 90 days'],['expired','Expired'],['attention','Needs attention'],['active','Under warranty'],['none','No warranty info']];
-function wGroups(){const g={soon:[],expired:[],attention:[],active:[],none:[]};assets.forEach(a=>{const w=wInfo(a);if(w.key==='soon30'||w.key==='soon90')g.soon.push(a);else g[w.key].push(a);if(needsAttention(a))g.attention.push(a)});g.soon.sort((a,b)=>wInfo(a).days-wInfo(b).days);g.expired.sort((a,b)=>wInfo(b).days-wInfo(a).days);g.active.sort((a,b)=>wInfo(a).days-wInfo(b).days);return g}
+function wGroups(){const g={soon:[],expired:[],attention:[],active:[],none:[]};liveAssets().forEach(a=>{const w=wInfo(a);if(w.key==='soon30'||w.key==='soon90')g.soon.push(a);else g[w.key].push(a);if(needsAttention(a))g.attention.push(a)});g.soon.sort((a,b)=>wInfo(a).days-wInfo(b).days);g.expired.sort((a,b)=>wInfo(b).days-wInfo(a).days);g.active.sort((a,b)=>wInfo(a).days-wInfo(b).days);return g}
 function renderWarranty(){
   const g=wGroups(),s30=g.soon.filter(a=>wInfo(a).key==='soon30').length;
   $('navCountAlerts').textContent=g.soon.length+g.attention.length;$('bnAlerts').textContent=g.soon.length+g.attention.length>99?'99+':g.soon.length+g.attention.length;$('bnAlerts').hidden=!(g.soon.length+g.attention.length);$('navCountAlerts').hidden=!(g.soon.length+g.attention.length);
@@ -2422,7 +2434,7 @@ async function saveAsset(e){
   if(editId!==null){const c0=byId(editId);if(c0&&c0['Fault Log'])obj['Fault Log']=c0['Fault Log'];if(c0&&c0['Fault Photos'])obj['Fault Photos']=c0['Fault Photos'];if(c0&&c0['Photos'])obj['Photos']=c0['Photos']}
   if(editId===null){obj._id=newId();assets.unshift(obj)}else{const ix=assets.findIndex(x=>x._id===editId);obj._id=editId;ev='Asset edited';if(ix>=0)assets[ix]=obj;else assets.unshift(obj)}
   persist();addAuditEvent(ev,currentUsername,currentRole,{detail:obj['Asset Tag']||obj['Serial Number']||'',assetId:obj._id});
-  closeModal();render();toast(ev==='Asset added'?T('Asset added'):T('Changes saved'));openDrawer(obj._id);
+  closeModal();render();toast(ev==='Asset added'?T('Asset added'):T('Changes saved'));if(isDisposed(obj))toast(T('Moved to the Disposed Assets list'),'warn',5000);openDrawer(obj._id);
 }
 async function deleteAsset(id){
   const a=byId(id);if(!a||currentRole==='viewer')return;
@@ -2572,11 +2584,12 @@ function showView(v){
   if(v==='access')renderAccess(true);
   if(v==='borang'){renderBorang();bpLoad().then(renderBorang)}
   if(v==='disposal'){renderDisposal();dpLoad().then(()=>{renderDisposal();dpRunAuto(false)})}
+  if(v==='disposed')$('dispSearch').value='';
   if(v==='trash'){renderTrash();loadTrash().then(renderTrash)}
   if(v==='requests'){renderRequests();loadRequests().then(renderRequests)}
   render();window.scrollTo({top:0});
 }
-function render(){fillFilters();renderDashboard();renderTable();renderWarranty()}
+function render(){fillFilters();renderDashboard();renderTable();renderWarranty();renderDisposed()}
 const PLANS=[{file:'floorplan-1.png',label:'Secondary / Primary'},{file:'floorplan-2.png',label:'Secondary'},{file:'floorplan-3.png',label:'Primary'},{file:'floorplan-4.png',label:'Taska'}];
 let planIdx=0,planZoom=1,planUrls={},planPdfFallback=false;
 function renderPlanTabs(){$('planTabs').innerHTML=PLANS.map((p,i)=>`<button class="${i===planIdx?'on':''}" data-plan="${i}">${T(p.label)}</button>`).join('')}
@@ -2625,7 +2638,7 @@ document.querySelector('.main').addEventListener('click',e=>{if(document.body.cl
 document.querySelectorAll('[data-kpi]').forEach(b=>b.onclick=()=>{const k=b.dataset.kpi;if(k==='all'){clearFilters();showView('inventory')}else if(k==='active'||k==='attention')applyQuick(k);else if(k==='expiring'){wTab='soon';showView('warranty')}else if(k==='locations')showView('map')});
 document.querySelectorAll('[data-goto-quick]').forEach(b=>b.onclick=()=>applyQuick(b.dataset.gotoQuick));
 document.addEventListener('click',e=>{
-  const o=e.target.closest('[data-open]');if(o){openDrawer(o.dataset.open,assets.filter(needsAttention).map(a=>a._id));return}
+  const o=e.target.closest('[data-open]');if(o){openDrawer(o.dataset.open,liveAssets().filter(needsAttention).map(a=>a._id));return}
   const f=e.target.closest('[data-filter-field]');if(f){e.preventDefault();closeDrawer();applyFilter(f.dataset.filterField,f.dataset.filterValue);return}
   const wt=e.target.closest('[data-wtab]');if(wt){wTab=wt.dataset.wtab;renderWarranty()}
 });
@@ -2701,6 +2714,42 @@ table.tbl tbody tr:nth-child(even) td{background:#f6faf8}
 `});
 }
 $('selectedTableBtn').onclick=()=>{const list=assets.filter(a=>selectedAssets.has(a._id));if(!list.length){toast(T('Tick one or more assets in the table first.'),'warn');return}selectedTableReport(list)};
+
+/* ---------- Disposed assets list ---------- */
+function renderDisposed(){
+  const all=assets.filter(isDisposed);
+  const nc=$('navCountDisp');if(nc){nc.textContent=fmtNum(all.length);nc.hidden=!all.length}
+  if(currentView!=='disposed')return;
+  const q=norm($('dispSearch').value);
+  const list=all.filter(a=>!q||FIELDS.some(k=>norm(a[k]).includes(q))).sort((a,b)=>val(a,'Asset Tag').localeCompare(val(b,'Asset Tag'),undefined,{numeric:true,sensitivity:'base'}));
+  drawerList=list.map(a=>a._id);
+  const act=currentRole!=='viewer';
+  $('dispHead').innerHTML=`<th>${T('No.')}</th><th></th>`+FIELDS.map(k=>`<th>${escapeHtml(T(k))}</th>`).join('');
+  const cell=(a,k)=>{let v=val(a,k);if(k==='Warranty Start Date'||k==='Warranty End Date')v=formatDisplayDate(toISO(v))||v;return `<td data-label="${escapeHtml(T(k))}"${k==='Remarks'?' class="wrap"':''}>${escapeHtml(v||'—')}</td>`};
+  $('dispBody').innerHTML=list.map((a,n)=>`<tr data-id="${escapeHtml(a._id)}"><td>${n+1}</td><td style="white-space:nowrap"><button type="button" class="btn sm" data-disp-view="${escapeHtml(a._id)}">${T('View')}</button>${act?` <button type="button" class="btn sm primary" data-disp-back="${escapeHtml(a._id)}">${T('Move back')}</button>`:''}</td>${FIELDS.map(k=>cell(a,k)).join('')}</tr>`).join('');
+  $('dispEmpty').hidden=list.length>0;
+  $('dispCount').textContent=T('{n} disposed assets',{n:fmtNum(list.length)});
+}
+async function restoreFromDispose(id){
+  const a=byId(id);if(!a||currentRole==='viewer')return;
+  const tag=val(a,'Asset Tag')||val(a,'Serial Number')||T('This asset');
+  const pick=await choiceDialog(T('Move back to live assets?'),T('Choose the new status for {t}. It will leave the Disposed list.',{t:tag}),[{label:T('Cancel'),value:null},{label:'IN STORAGE',value:'IN STORAGE'},{label:'UNDER REPAIR',value:'UNDER REPAIR'},{label:'FAULTY',value:'FAULTY'},{label:'IN USE',value:'IN USE',cls:'primary'}]);
+  if(!pick)return;
+  const from=val(a,'Status');
+  if(currentRole!=='admin'){
+    try{await addRequest({type:'edit',assetId:id,assetTag:val(a,'Asset Tag')||val(a,'Serial Number'),assetType:val(a,'Asset Type'),changes:{Status:{from,to:pick}}});addAuditEvent('Edit requested',currentUsername,currentRole,{detail:val(a,'Asset Tag')||val(a,'Serial Number'),assetId:id});toast(T('Request sent to admin for approval'))}catch(err){toast(T('Could not send the request: ')+err.message,'error',6000)}
+    return;
+  }
+  const upd={...a,Status:pick};assets=assets.map(x=>x._id===id?upd:x);persist();
+  addAuditEvent('Asset edited',currentUsername,currentRole,{detail:`${tag} (Status: ${from} → ${pick})`,assetId:id});
+  render();toast(T('{t} moved back to live assets',{t:tag}));
+}
+$('dispSearch').oninput=()=>renderDisposed();
+$('dispBody').onclick=e=>{
+  const b=e.target.closest('[data-disp-back]');if(b){restoreFromDispose(b.dataset.dispBack);return}
+  const v=e.target.closest('[data-disp-view]');if(v){openDrawer(v.dataset.dispView,drawerList);return}
+  const tr=e.target.closest('tr[data-id]');if(tr)openDrawer(tr.dataset.id,drawerList);
+};
 
 function interactiveOverallBody(){
   const active=assets.filter(isActive).length,att=assets.filter(needsAttention).length;
