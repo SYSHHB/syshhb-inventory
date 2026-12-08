@@ -1662,7 +1662,7 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
       <div id="bpItems"></div>
       <div class="small" id="bpItemWarn" hidden style="color:var(--warn);margin:6px 0">The original form has 4 rows. More items may push the form onto a second page.</div>
       <div class="row" style="margin-top:8px"><button type="button" class="btn sm" id="bpAddItem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add row</button><button type="button" class="btn sm" id="bpPickBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Add from inventory</button></div>
-      <div id="bpPick" hidden class="bp-pick"><input id="bpPickQ" placeholder="Search tag, serial, model, location…"><div id="bpPickList" data-noi18n></div></div>
+      <div id="bpPick" hidden class="bp-pick"><input id="bpPickQ" placeholder="Search tag, serial, model, location, owner, computer name…"><div id="bpPickList" data-noi18n></div></div>
     </div>
     <p class="small muted" style="margin:14px 0 0">The declaration, signatures, dates and the return confirmation section are left blank to be filled in by pen after printing.</p>
   </div>
@@ -1688,7 +1688,7 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
     <div class="form-sec"><h4>Lampiran – <span>Senarai Alat-Alat &amp; Aksesori</span> (<span id="dpItemCount" data-noi18n>0</span>)</h4>
       <div id="dpItems" data-noi18n></div>
       <div class="row" style="margin-top:8px"><button type="button" class="btn sm" id="dpAddItem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add row</button><button type="button" class="btn sm" id="dpFillBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Add all Faulty / To Dispose of this type</button><button type="button" class="btn sm" id="dpPickBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Add from inventory</button></div>
-      <div id="dpPick" hidden class="bp-pick"><input id="dpPickQ" placeholder="Search tag, serial, model, location…"><div id="dpPickList" data-noi18n></div></div>
+      <div id="dpPick" hidden class="bp-pick"><input id="dpPickQ" placeholder="Search tag, serial, model, location, owner, computer name…"><div id="dpPickList" data-noi18n></div></div>
     </div>
     <p class="small muted" style="margin:14px 0 0">Signatures and dates are left blank to be filled in by pen after printing.</p>
   </div>
@@ -3285,8 +3285,10 @@ async function bpSave(e){
     $('bpModal').classList.remove('open');toast(T('Form saved'));renderBorang();
   }catch(err){console.error(err);toast(T('Could not save the form: ')+err.message,'error',6000)}
 }
-function bpPickRender(){const q=norm($('bpPickQ').value);const res=(q?assets.filter(a=>FIELDS.some(k=>norm(a[k]).includes(q))):assets).slice(0,30);
-  $('bpPickList').innerHTML=res.map(a=>`<button type="button" class="bp-pick-item" data-bp-asset="${escapeHtml(a._id)}"><b>${escapeHtml([val(a,'Brand'),val(a,'Model')].filter(Boolean).join(' ')||val(a,'Asset Type'))}</b><span>${escapeHtml(val(a,'Serial Number')||'—')} · ${escapeHtml(val(a,'Asset Tag')||'')} · ${escapeHtml(val(a,'Location')||'')}</span></button>`).join('')||`<div class="small muted" style="padding:8px">${T('No assets match.')}</div>`}
+function pickMatch(a,q){const hay=norm(FIELDS.map(k=>a[k]).concat([a['Assigned To'],a['Owner'],a['User Name']]).join(' '));return q.split(/\s+/).filter(Boolean).every(t=>hay.includes(t))}
+function pickLine(a){return [val(a,'Serial Number')||'—',val(a,'Asset Tag')||'',val(a,'Location')||''].map(escapeHtml).join(' · ')+((val(a,'Assigned User')||val(a,'Computer Name / Linked PC'))?`<br><i>${[val(a,'Assigned User')&&('👤 '+escapeHtml(val(a,'Assigned User'))),val(a,'Computer Name / Linked PC')&&('💻 '+escapeHtml(val(a,'Computer Name / Linked PC')))].filter(Boolean).join(' &nbsp; ')}</i>`:'')}
+function bpPickRender(){const q=norm($('bpPickQ').value);const res=(q?assets.filter(a=>pickMatch(a,q)):assets).slice(0,30);
+  $('bpPickList').innerHTML=res.map(a=>`<button type="button" class="bp-pick-item" data-bp-asset="${escapeHtml(a._id)}"><b>${escapeHtml([val(a,'Brand'),val(a,'Model')].filter(Boolean).join(' ')||val(a,'Asset Type'))}</b><span>${pickLine(a)}</span></button>`).join('')||`<div class="small muted" style="padding:8px">${T('No assets match.')}</div>`}
 
 /* ---------- print (BTM-02 V.2 layout, A4, original margins) ---------- */
 const bpE=s=>escapeHtml(s||'').replace(/\n/g,'<br>');
@@ -3662,8 +3664,8 @@ async function dpSave(e){
     $('dpModal').classList.remove('open');toast(T('Form saved'));renderDisposal();
   }catch(err){console.error(err);toast(T('Could not save the form: ')+err.message,'error',6000)}
 }
-function dpPickRender(){const q=norm($('dpPickQ').value);const res=(q?assets.filter(a=>FIELDS.some(k=>norm(a[k]).includes(q))):assets.filter(dpIsDispose).concat(assets.filter(a=>!dpIsDispose(a)))).slice(0,30);
-  $('dpPickList').innerHTML=res.map(a=>`<button type="button" class="bp-pick-item" data-dp-asset="${escapeHtml(a._id)}"><b>${escapeHtml([val(a,'Brand'),val(a,'Model')].filter(Boolean).join(' ')||val(a,'Asset Type'))}${dpIsDispose(a)?` <span class="pill bad">${escapeHtml(val(a,'Status'))}</span>`:''}</b><span>${escapeHtml(val(a,'Serial Number')||'—')} · ${escapeHtml(val(a,'Asset Tag')||'')} · ${escapeHtml(val(a,'Location')||'')}</span></button>`).join('')||`<div class="small muted" style="padding:8px">${T('No assets match.')}</div>`}
+function dpPickRender(){const q=norm($('dpPickQ').value);const res=(q?assets.filter(a=>pickMatch(a,q)):assets.filter(dpIsDispose).concat(assets.filter(a=>!dpIsDispose(a)))).slice(0,30);
+  $('dpPickList').innerHTML=res.map(a=>`<button type="button" class="bp-pick-item" data-dp-asset="${escapeHtml(a._id)}"><b>${escapeHtml([val(a,'Brand'),val(a,'Model')].filter(Boolean).join(' ')||val(a,'Asset Type'))}${dpIsDispose(a)?` <span class="pill bad">${escapeHtml(val(a,'Status'))}</span>`:''}</b><span>${pickLine(a)}</span></button>`).join('')||`<div class="small muted" style="padding:8px">${T('No assets match.')}</div>`}
 function dpAddAssets(as){
   let it=dpReadItems();const have=new Set(it.map(i=>i.aid).filter(Boolean));const keys=new Set(it.filter(i=>i.ket||i.siri||i.tag).map(dpKey));let n=0;
   as.forEach(a=>{if(have.has(a._id)||keys.has(dpKey(dpItemFrom(a))))return;keys.add(dpKey(dpItemFrom(a)));const row=dpItemFrom(a);const e=it.findIndex(x=>!x.ket&&!x.siri&&!x.aid);if(e>=0)it[e]=row;else it.push(row);n++});
