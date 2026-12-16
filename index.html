@@ -1432,6 +1432,7 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
       <div class="nav-grp">Overview</div>
       <button type="button" class="btn nav-go nav-item" data-view="dashboard" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%273%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%2714%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.5%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%2714%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.5%27%2F%3E%3C%2Fsvg%3E')">Dashboard</button>
       <button type="button" class="btn nav-go nav-item" data-view="inventory" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M21%2016V8a2%202%200%200%200-1-1.73l-7-4a2%202%200%200%200-2%200l-7%204A2%202%200%200%200%203%208v8a2%202%200%200%200%201%201.73l7%204a2%202%200%200%200%202%200l7-4A2%202%200%200%200%2021%2016z%27%2F%3E%3Cpath%20d%3D%27M3.3%207%2012%2012l8.7-5M12%2022V12%27%2F%3E%3C%2Fsvg%3E')">Inventory<span class="count" id="navCountInv">0</span></button>
+      <button type="button" class="btn nav-go nav-item" data-view="storage" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%209l9-6%209%206v11a1%201%200%200%201-1%201H4a1%201%200%200%201-1-1zM9%2021V12h6v9%27%2F%3E%3C%2Fsvg%3E')">In Storage<span class="count" id="navCountStore" hidden>0</span></button>
       <button type="button" class="btn nav-go nav-item" data-view="warranty" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2022s8-4%208-10V5l-8-3-8%203v7c0%206%208%2010%208%2010z%27%2F%3E%3Cpath%20d%3D%27m9%2012%202%202%204-4%27%2F%3E%3C%2Fsvg%3E')">Warranty &amp; Alerts<span class="count" id="navCountAlerts" hidden>0</span></button>
       <div class="nav-grp">Tools</div>
       <button type="button" class="btn nav-go nav-item" data-view="map" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m1%206%207-3%208%203%207-3v15l-7%203-8-3-7%203z%27%2F%3E%3Cpath%20d%3D%27M8%203v15M16%206v15%27%2F%3E%3C%2Fsvg%3E')">Location Map</button>
@@ -1571,6 +1572,13 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
       </section>
 
       <!-- DELETED ASSETS -->
+      <section class="view card" data-view="storage" hidden>
+        <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap"><h3>In Storage</h3><input id="storSearch" placeholder="Search assets in storage…" aria-label="Search assets in storage" style="flex:1;min-width:200px"><span class="small muted" id="storCount" data-noi18n></span></div>
+        <div class="table-wrap"><table class="grid" id="storTable"><thead><tr id="storHead" data-noi18n></tr></thead><tbody id="storBody" data-noi18n></tbody></table>
+          <div id="storEmpty" class="empty-state" hidden>No assets in storage. Set an asset's Status to “In Storage” and it will appear here.</div></div>
+        <div class="small muted" style="padding:10px 14px">An asset moves here when its Status contains “Storage”. Use “Move back” (or change the Status to anything else) to return it to the live Inventory.</div>
+      </section>
+
       <section class="view card" data-view="disposed" hidden>
         <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap"><h3>Disposed Assets</h3><input id="dispSearch" placeholder="Search disposed assets…" aria-label="Search disposed assets" style="flex:1;min-width:200px"><span class="small muted" id="dispCount" data-noi18n></span><button type="button" class="btn sm danger" id="dispMoveSel" data-noi18n hidden>Move selected to Dispose Form (0)</button></div>
         <div class="table-wrap"><table class="grid" id="dispTable"><thead><tr id="dispHead" data-noi18n></tr></thead><tbody id="dispBody" data-noi18n></tbody></table>
@@ -1636,7 +1644,7 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
 <aside class="drawer" id="drawer" aria-label="Asset details">
   <div class="dr-head"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="min-width:0"><div class="eyebrow" id="drType" data-noi18n>Asset</div><h2 id="drTag" data-noi18n>—</h2><div class="row" id="drPills" data-noi18n></div></div><button class="icon-btn" id="drClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
   <div class="dr-body" id="drBody" data-noi18n></div>
-  <div class="dr-foot"><button class="btn primary entry-only" id="drReqEdit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Request edit</button><button class="btn primary admin-only" id="drEdit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Edit</button><button class="btn" id="drPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Print</button><button class="btn" id="drPrev">‹ Prev</button><button class="btn" id="drNext">Next ›</button><span class="spacer"></span><button class="btn danger entry-only" id="drReqDelete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Request delete</button><button class="btn danger admin-only" id="drDelete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Delete</button></div>
+  <div class="dr-foot"><button class="btn primary entry-only" id="drReqEdit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Request edit</button><button class="btn primary admin-only" id="drEdit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Edit</button><button class="btn" id="drPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Print</button><button class="btn entry-ok" id="drHandover" title="Create and print the handover form for this asset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Print handover form</button><button class="btn" id="drPrev">‹ Prev</button><button class="btn" id="drNext">Next ›</button><span class="spacer"></span><button class="btn danger entry-only" id="drReqDelete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Request delete</button><button class="btn danger admin-only" id="drDelete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>Delete</button></div>
 </aside>
 
 <!-- Add / edit modal -->
@@ -2103,7 +2111,7 @@ const PERIODS=['1 Month','3 Months','6 Months','9 Months','1 Year','2 Years','3 
 const PERIOD_MONTHS={'1 Month':1,'3 Months':3,'6 Months':6,'9 Months':9,'1 Year':12,'2 Years':24,'3 Years':36,'4 Years':48,'5 Years':60};
 const FILTER_IDS=['typeFilter','subtypeFilter','brandFilter','ageFilter','userTypeFilter','schoolFilter','statusFilter','locationFilter','ownershipFilter'];
 const dispSel=new Set();
-const VIEWS={dashboard:['Dashboard','Overview of all IT assets'],inventory:['Inventory','Search, filter and manage asset records'],warranty:['Warranty & Alerts','Warranties ending soon and assets that need attention'],map:['Location Map','Interactive school map · edit class names by year (updated 2 Dec 2026)'],reports:['Reports & Export','Printable reports, Excel export and backups'],audit:['Audit Logs','Sign-ins and changes by every user'],access:['Manage Access','Add users and choose Admin or View access'],requests:['Requests','Edit and delete requests that need admin approval'],borang:['Handover Form','IT equipment handover forms (BTM-02 V.2)'],disposal:['Disposal Form','Disposal requests (Borang 1) for Faulty and To Dispose assets'],trash:['Deleted Assets','Restore assets that were deleted'],backups:['Backups','Save copies of the inventory to OneDrive and restore any of them'],disposed:['Disposed Assets','Assets with a Dispose status, kept apart from the live inventory']};
+const VIEWS={dashboard:['Dashboard','Overview of all IT assets'],inventory:['Inventory','Search, filter and manage asset records'],warranty:['Warranty & Alerts','Warranties ending soon and assets that need attention'],map:['Location Map','Interactive school map · edit class names by year (updated 2 Dec 2026)'],reports:['Reports & Export','Printable reports, Excel export and backups'],audit:['Audit Logs','Sign-ins and changes by every user'],access:['Manage Access','Add users and choose Admin or View access'],requests:['Requests','Edit and delete requests that need admin approval'],borang:['Handover Form','IT equipment handover forms (BTM-02 V.2)'],disposal:['Disposal Form','Disposal requests (Borang 1) for Faulty and To Dispose assets'],trash:['Deleted Assets','Restore assets that were deleted'],backups:['Backups','Save copies of the inventory to OneDrive and restore any of them'],storage:['In Storage','Assets with a Storage status, kept apart from the live inventory'],disposed:['Disposed Assets','Assets with a Dispose status, kept apart from the live inventory']};
 let assets=[], page=1, pageSize=25, sortKey='Asset Tag', sortDir=1, selectedAssets=new Set(), quick='', charts={}, editId=null, currentView='dashboard', drawerId=null, drawerList=[], wTab='soon', activeSessionId=null;
 
 const $=id=>document.getElementById(id);
@@ -2124,7 +2132,7 @@ function byId(id){return assets.find(a=>a._id===id)}
 const RX_ACTIVE=/active|in use|working|operational|good/i, RX_ATT=/repair|fault|missing|pending|check|verify|broken|damage/i;
 function statusClass(s){const n=norm(s);if(!n)return 'plain';if(/fault|missing|broken|damage/.test(n))return 'bad';if(/repair|pending|check|verify/.test(n))return 'warn';if(RX_ACTIVE.test(n))return 'ok';if(/storage|spare|stock/.test(n))return 'info';return 'plain'}
 function badge(s){return `<span class="pill ${statusClass(s)}">${escapeHtml(s||T('Not set'))}</span>`}
-const DISPOSED_RX=/dispos/i;function isDisposed(a){return DISPOSED_RX.test(val(a,'Status'))}function liveAssets(){return assets.filter(a=>!isDisposed(a))}
+const DISPOSED_RX=/dispos/i,STORAGE_RX=/storage/i;function isDisposed(a){return DISPOSED_RX.test(val(a,'Status'))}function isStored(a){return !isDisposed(a)&&STORAGE_RX.test(val(a,'Status'))}function liveAssets(){return assets.filter(a=>!isDisposed(a)&&!isStored(a))}
 const isActive=a=>RX_ACTIVE.test(val(a,'Status')), needsAttention=a=>RX_ATT.test(val(a,'Status'));
 function toISO(v){
   const s=clean(v).trim();if(!s)return '';
@@ -2182,7 +2190,7 @@ const QUICK={active:'Active / in use',attention:'Needs attention',expiring:'Warr
 function filtered(){
   const q=norm($('search').value),fs=FILTER_IDS.map(id=>[$(id).dataset.field,$(id).value]).filter(x=>x[1]);
   return assets.filter(a=>{
-    if(isDisposed(a))return false;
+    if(isDisposed(a)||isStored(a))return false;
     if(q&&!FIELDS.some(k=>norm(a[k]).includes(q)))return false;
     for(const [k,v] of fs){if(k==='Age'){if(ageKey(a)!==v)return false;continue}if(v==='__none__'?val(a,k):val(a,k)!==v)return false}
     if(quick==='active'&&!isActive(a))return false;
@@ -2447,7 +2455,7 @@ async function saveAsset(e){
   if(editId!==null){const c0=byId(editId);if(c0&&c0['Fault Log'])obj['Fault Log']=c0['Fault Log'];if(c0&&c0['Fault Photos'])obj['Fault Photos']=c0['Fault Photos'];if(c0&&c0['Photos'])obj['Photos']=c0['Photos']}
   if(editId===null){obj._id=newId();assets.unshift(obj)}else{const ix=assets.findIndex(x=>x._id===editId);obj._id=editId;ev='Asset edited';if(ix>=0)assets[ix]=obj;else assets.unshift(obj)}
   persist();addAuditEvent(ev,currentUsername,currentRole,{detail:obj['Asset Tag']||obj['Serial Number']||'',assetId:obj._id});
-  closeModal();render();toast(ev==='Asset added'?T('Asset added'):T('Changes saved'));if(isDisposed(obj))toast(T('Moved to the Disposed Assets list'),'warn',5000);openDrawer(obj._id);
+  closeModal();render();toast(ev==='Asset added'?T('Asset added'):T('Changes saved'));if(isDisposed(obj))toast(T('Moved to the Disposed Assets list'),'warn',5000);else if(isStored(obj))toast('Moved to the In Storage list','warn',5000);openDrawer(obj._id);
 }
 async function deleteAsset(id){
   const a=byId(id);if(!a||currentRole==='viewer')return;
@@ -2600,11 +2608,12 @@ function showView(v){
   if(v==='disposal'){renderDisposal();dpLoad().then(()=>{renderDisposal();dpRunAuto(false)})}
   if(v==='backups')renderBackups(true);
   if(v==='disposed')$('dispSearch').value='';
+  if(v==='storage')$('storSearch').value='';
   if(v==='trash'){renderTrash();loadTrash().then(renderTrash)}
   if(v==='requests'){renderRequests();loadRequests().then(renderRequests)}
   render();window.scrollTo({top:0});
 }
-function render(){fillFilters();renderDashboard();renderTable();renderWarranty();renderDisposed()}
+function render(){fillFilters();renderDashboard();renderTable();renderWarranty();renderDisposed();renderStorage()}
 const PLANS=[{file:'floorplan-1.png',label:'Secondary / Primary'},{file:'floorplan-2.png',label:'Secondary'},{file:'floorplan-3.png',label:'Primary'},{file:'floorplan-4.png',label:'Taska'}];
 let planIdx=0,planZoom=1,planUrls={},planPdfFallback=false;
 function renderPlanTabs(){$('planTabs').innerHTML=PLANS.map((p,i)=>`<button class="${i===planIdx?'on':''}" data-plan="${i}">${T(p.label)}</button>`).join('')}
@@ -2770,6 +2779,41 @@ $('dispBody').onclick=e=>{
   const mf=e.target.closest('[data-disp-form]');if(mf){dpMoveToForm([mf.dataset.dispForm]);return}
   const b=e.target.closest('[data-disp-back]');if(b){restoreFromDispose(b.dataset.dispBack);return}
   const v=e.target.closest('[data-disp-view]');if(v){openDrawer(v.dataset.dispView,drawerList);return}
+  const tr=e.target.closest('tr[data-id]');if(tr)openDrawer(tr.dataset.id,drawerList);
+};
+
+function renderStorage(){
+  const all=assets.filter(isStored);
+  const nc=$('navCountStore');if(nc){nc.textContent=fmtNum(all.length);nc.hidden=!all.length}
+  if(currentView!=='storage')return;
+  const q=norm($('storSearch').value);
+  const list=all.filter(a=>!q||FIELDS.some(k=>norm(a[k]).includes(q))).sort((a,b)=>val(a,'Asset Tag').localeCompare(val(b,'Asset Tag'),undefined,{numeric:true,sensitivity:'base'}));
+  drawerList=list.map(a=>a._id);
+  const act=currentRole!=='viewer';
+  $('storHead').innerHTML=`<th>${T('No.')}</th><th></th>`+FIELDS.map(k=>`<th>${escapeHtml(T(k))}</th>`).join('');
+  const cell=(a,k)=>{let v=val(a,k);if(k==='Warranty Start Date'||k==='Warranty End Date')v=formatDisplayDate(toISO(v))||v;return `<td data-label="${escapeHtml(T(k))}"${k==='Remarks'?' class="wrap"':''}>${escapeHtml(v||'—')}</td>`};
+  $('storBody').innerHTML=list.map((a,n)=>`<tr data-id="${escapeHtml(a._id)}"><td>${n+1}</td><td style="white-space:nowrap"><button type="button" class="btn sm" data-stor-view="${escapeHtml(a._id)}">${T('View')}</button>${act?` <button type="button" class="btn sm primary" data-stor-back="${escapeHtml(a._id)}">${T('Move back')}</button>`:''}</td>${FIELDS.map(k=>cell(a,k)).join('')}</tr>`).join('');
+  $('storEmpty').hidden=list.length>0;
+  $('storCount').textContent=fmtNum(list.length)+' '+T('in storage');
+}
+async function restoreFromStorage(id){
+  const a=byId(id);if(!a||currentRole==='viewer')return;
+  const tag=val(a,'Asset Tag')||val(a,'Serial Number')||T('This asset');
+  const pick=await choiceDialog(T('Move back to live assets?'),T('Choose the new status for {t}. It will leave the Disposed list.',{t:tag}).replace(/Disposed list/,'In Storage list'),[{label:T('Cancel'),value:null},{label:'UNDER REPAIR',value:'UNDER REPAIR'},{label:'FAULTY',value:'FAULTY'},{label:'IN USE',value:'IN USE',cls:'primary'}]);
+  if(!pick)return;
+  const from=val(a,'Status');
+  if(currentRole!=='admin'){
+    try{await addRequest({type:'edit',assetId:id,assetTag:val(a,'Asset Tag')||val(a,'Serial Number'),assetType:val(a,'Asset Type'),changes:{Status:{from,to:pick}}});addAuditEvent('Edit requested',currentUsername,currentRole,{detail:val(a,'Asset Tag')||val(a,'Serial Number'),assetId:id});toast(T('Request sent to admin for approval'))}catch(err){toast(T('Could not send the request: ')+err.message,'error',6000)}
+    return;
+  }
+  const upd={...a,Status:pick};assets=assets.map(x=>x._id===id?upd:x);persist();
+  addAuditEvent('Asset edited',currentUsername,currentRole,{detail:`${tag} (Status: ${from} → ${pick})`,assetId:id});
+  render();toast(T('{t} moved back to live assets',{t:tag}));
+}
+$('storSearch').oninput=()=>renderStorage();
+$('storBody').onclick=e=>{
+  const b=e.target.closest('[data-stor-back]');if(b){restoreFromStorage(b.dataset.storBack);return}
+  const v=e.target.closest('[data-stor-view]');if(v){openDrawer(v.dataset.storView,drawerList);return}
   const tr=e.target.closest('tr[data-id]');if(tr)openDrawer(tr.dataset.id,drawerList);
 };
 
@@ -3364,9 +3408,10 @@ td{padding:0 1.9mm;vertical-align:bottom;font-size:11pt;line-height:1.15}
 .t4{width:180.9mm}.t4 td{border:.5pt solid #000;height:7.3mm;font-size:9pt;vertical-align:middle}.t4 .sh{background:#e7e6e6;text-align:center}
 .t5{width:182.1mm}.t5 td{font-size:9pt;height:6.1mm}.t5 .bd{border:.5pt solid #000}.t5 .sub td{height:6.4mm;vertical-align:middle}.t5 .ul{border-bottom:.5pt solid #000}.t5 .rr td{padding-top:1.6mm}.t5 .rr td:first-child{padding-left:0}
 @media print{html,body{background:#fff;padding:0}.bar{display:none}.pg{margin:0;box-shadow:none;break-after:page}.pg:last-child{break-after:auto}}`;
-function bpPrint(forms){
-  if(!forms.length){toast(T('Tick one or more forms first.'),'warn');return}
-  const w=window.open('','_blank');if(!w){toast(T('Allow pop-ups for this site to open reports.'),'error');return}
+function bpPrint(forms,pre){
+  if(!forms.length){toast(T('Tick one or more forms first.'),'warn');if(pre)pre.close();return}
+  const w=pre||window.open('','_blank');if(!w){toast(T('Allow pop-ups for this site to open reports.'),'error');return}
+  if(pre)pre.document.open();
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Borang Penyerahan</title><style>${BP_CSS}</style></head><body><div class="bar"><button onclick="window.print()">${T('Print / Save as PDF')}</button><span>${T('In the print window choose Paper: A4, Margins: None, Scale: 100%, and turn off Headers and footers.')}</span></div>${forms.map(bpPage).join('')}<script>document.querySelectorAll('.pg').forEach(function(pg){var mm=pg.offsetWidth/210,t1=pg.querySelector('.t1'),t2=pg.querySelector('.t2');t2.style.top=(t1.offsetTop+t1.offsetHeight+3.8*mm)+'px';pg.querySelector('.rest').style.top=(t2.offsetTop+t2.offsetHeight)+'px'});<\/script></body></html>`);
   w.document.close();
 }
@@ -3400,6 +3445,27 @@ $('bpPickList').addEventListener('click',e=>{const b=e.target.closest('[data-bp-
   if(!$('bp_bahagian').value.trim()){$('bp_bahagian').value=[val(a,'School / Division'),val(a,'Location'),val(a,'Room Code')].filter(Boolean).join(' – ')}
   toast(T('Added to the form'))});
 $('bpPreview').onclick=()=>bpPrint([{...bpCollect(),no:0}]);
+/* asset drawer: one click creates the handover form for this asset, saves it in the Handover list and opens it for printing */
+$('drHandover').onclick=async()=>{
+  const a=drawerId&&byId(drawerId);if(!a)return;
+  if(!bpCanEdit()){toast(T('You do not have permission to do this.'),'warn');return}
+  const w=window.open('','_blank');   /* opened now, inside the click, so the browser does not block it */
+  if(w)w.document.write('<p style="font:14px sans-serif;padding:20px">Preparing the handover form…</p>');
+  const b=$('drHandover');b.disabled=true;
+  try{
+    const ty=(val(a,'Asset Type')+' '+val(a,'Sub-type')).toLowerCase();
+    const jenis={laptop:/laptop|notebook/.test(ty),komputer:/computer|desktop|\bpc\b|all-in-one|aio/.test(ty)&&!/laptop|notebook/.test(ty),printer:/printer|mfp|copier/.test(ty)};
+    const line=[[val(a,'Brand'),val(a,'Model')].filter(Boolean).join(' ')||val(a,'Asset Type'),val(a,'Asset Tag')].filter(Boolean).join('\n');
+    const data={...bpBlank(),nama:val(a,'Assigned User').toUpperCase(),bahagian:[val(a,'School / Division'),val(a,'Location'),val(a,'Room Code')].filter(Boolean).join(' – ').toUpperCase(),jenis,items:[{peralatan:line.toUpperCase(),siri:(val(a,'Serial Number')||'-').toUpperCase()}],nota:'Asset '+(val(a,'Asset Tag')||'')+' · from asset record'};
+    const now=new Date().toISOString();let saved;
+    await bpUpdate(list=>{const no=list.reduce((m,x)=>Math.max(m,x.no||0),0)+1;saved={id:newId(),no,...data,createdAt:now,createdBy:currentUsername,updatedAt:now,updatedBy:currentUsername};list.push(saved);return list});
+    addAuditEvent('Form added',currentUsername,currentRole,{detail:`#${saved.no} ${saved.bahagian||''} (from asset ${val(a,'Asset Tag')||''})`.slice(0,120)});
+    toast(T('Form saved')+' · #'+saved.no+' → '+T('Handover Form'));
+    try{renderBorang()}catch(e){}
+    bpPrint([saved],w);
+  }catch(err){console.error(err);if(w)w.close();toast(T('Could not save the form: ')+err.message,'error',6000)}
+  finally{b.disabled=false}
+};
 
 
 /* ---------- attachments (signed copies) – shared by Handover and Disposal forms ---------- */
