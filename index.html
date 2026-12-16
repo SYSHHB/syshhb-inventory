@@ -2148,7 +2148,7 @@ function byId(id){return assets.find(a=>a._id===id)}
 const RX_ACTIVE=/active|in use|working|operational|good/i, RX_ATT=/repair|fault|missing|pending|check|verify|broken|damage/i;
 function statusClass(s){const n=norm(s);if(!n)return 'plain';if(/fault|missing|broken|damage/.test(n))return 'bad';if(/repair|pending|check|verify/.test(n))return 'warn';if(RX_ACTIVE.test(n))return 'ok';if(/storage|spare|stock/.test(n))return 'info';return 'plain'}
 function badge(s){return `<span class="pill ${statusClass(s)}">${escapeHtml(s||T('Not set'))}</span>`}
-const DISPOSED_RX=/dispos/i,STORAGE_RX=/storage/i;function isDisposed(a){return DISPOSED_RX.test(val(a,'Status'))}function isStored(a){return !isDisposed(a)&&STORAGE_RX.test(val(a,'Status'))}function liveAssets(){return assets.filter(a=>!isDisposed(a)&&!isStored(a))}
+const DISPOSED_RX=/dispos/i,STORAGE_RX=/\bstor(age|ed|e)\b/i;function isDisposed(a){return DISPOSED_RX.test(val(a,'Status'))}function isStored(a){return !isDisposed(a)&&STORAGE_RX.test(val(a,'Status'))}function liveAssets(){return assets.filter(a=>!isDisposed(a)&&!isStored(a))}
 const isActive=a=>RX_ACTIVE.test(val(a,'Status')), needsAttention=a=>RX_ATT.test(val(a,'Status'));
 function toISO(v){
   const s=clean(v).trim();if(!s)return '';
@@ -2251,7 +2251,7 @@ function renderTable(){
   $('tableHead').innerHTML=`<th style="width:38px"><input type="checkbox" id="selectPage" aria-label="${T('Select page')}" ${allOn?'checked':''}></th>`+COLS.map(c=>`<th class="sortable ${sortKey===c.k?'sorted':''}" data-sort="${c.k}">${escapeHtml(T(c.label))}<span class="arrow">${sortKey===c.k?(sortDir===1?'▲':'▼'):'↕'}</span></th>`).join('');
   $('tableBody').innerHTML=shown.map(a=>`<tr data-id="${escapeHtml(a._id)}" class="${selectedAssets.has(a._id)?'selected':''}"><td class="cb"><input type="checkbox" data-select-asset="${escapeHtml(a._id)}" ${selectedAssets.has(a._id)?'checked':''} aria-label="Select"></td>${COLS.map(c=>`<td class="${c.cls||''}${c.hideM?' hide-m':''}" ${c.cls==='tag'?'':`data-label="${escapeHtml(T(c.m||c.label))}"`} title="${escapeHtml(c.html?'':val(a,c.k))}">${c.html?c.html(a):escapeHtml(val(a,c.k)||'—')}${c.sub&&val(a,c.sub)?`<span class="sub">${escapeHtml(val(a,c.sub))}</span>`:''}</td>`).join('')}</tr>`).join('');
   $('empty').hidden=shown.length>0;
-  $('resultCount').innerHTML=T('{n} of {t} assets',{n:`<b>${fmtNum(list.length)}</b>`,t:fmtNum(liveAssets().length)});
+  $('resultCount').innerHTML=T('{n} of {t} assets',{n:`<b>${fmtNum(list.length)}</b>`,t:fmtNum(liveAssets().length)})+(()=>{const st=assets.filter(isStored).length,dp=assets.filter(isDisposed).length;return (st||dp)?` <span class="small muted" style="margin-left:8px">· ${T('Not shown here')}: ${st?`<button type="button" class="link" data-goview="storage">${fmtNum(st)} ${T('in storage')}</button>`:''}${st&&dp?', ':''}${dp?`<button type="button" class="link" data-goview="disposed">${fmtNum(dp)} ${T('disposed')}</button>`:''} · ${T('Total records')}: ${fmtNum(assets.length)}</span>`:''})();
   $('pageInfo').textContent=list.length?T('Showing {a}–{b} of {t}',{a:start+1,b:Math.min(start+pageSize,list.length),t:fmtNum(list.length)}):T('No results');
   const nums=[];for(let i=1;i<=pages;i++){if(i===1||i===pages||Math.abs(i-page)<=1)nums.push(i);else if(nums[nums.length-1]!=='…')nums.push('…')}
   $('pages').innerHTML=`<button class="pg" data-pg="${page-1}" ${page<=1?'disabled':''}>‹</button>`+nums.map(n=>n==='…'?'<span class="small muted" style="padding:6px 4px">…</span>':`<button class="pg ${n===page?'on':''}" data-pg="${n}">${n}</button>`).join('')+`<button class="pg" data-pg="${page+1}" ${page>=pages?'disabled':''}>›</button>`;
@@ -2834,6 +2834,7 @@ $('storBody').onclick=e=>{
   const tr=e.target.closest('tr[data-id]');if(tr)openDrawer(tr.dataset.id,drawerList);
 };
 
+document.addEventListener('click',e=>{const b=e.target.closest('[data-goview]');if(b)showView(b.dataset.goview)});
 /* ---------- Audit Report (admin only) ---------- */
 const AR_TABS=[['register','Asset register'],['summary','Summary'],['exceptions','Exceptions'],['movement','Movement & disposal'],['stock','Stock-take sheet']];
 let arRep='register',arBuilt=null;
