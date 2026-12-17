@@ -1177,7 +1177,7 @@ td.bp-act .btn{margin-left:4px}
  .kv{grid-template-columns:120px 1fr}
  .table-wrap{max-height:none}
 }
-.filter-toggle, .scrim-nav, #bpFab, #dpFab{display:none}
+.filter-toggle, .scrim-nav, #bpFab, #ilFab, #dpFab{display:none}
 @media(max-width:700px){
  input, select, textarea{font-size:16px!important}
  #addBtn{position:fixed;right:14px;bottom:82px;z-index:45;border-radius:40px;padding:13px 18px;box-shadow:0 8px 24px #0004;font-size:14px}
@@ -1260,7 +1260,7 @@ td.bp-act .btn{margin-left:4px}
  #planDownload svg, #planFull svg{width:19px;height:19px}
  #zoomLbl{font-weight:700}
  body[data-view=map] #addBtn, body[data-view=borang] #addBtn{display:none!important}
- body.admin-mode[data-view=borang] #bpFab, body.entry-mode[data-view=borang] #bpFab, body.admin-mode[data-view=disposal] #dpFab, body.entry-mode[data-view=disposal] #dpFab{display:inline-flex;position:fixed;right:14px;bottom:82px;z-index:45;border-radius:40px;padding:13px 18px;box-shadow:0 8px 24px #0004;font-size:14px}
+ body.admin-mode[data-view=borang] #bpFab, body.entry-mode[data-view=borang] #bpFab, body.admin-mode[data-view=ipad] #ilFab, body.entry-mode[data-view=ipad] #ilFab, body.admin-mode[data-view=disposal] #dpFab, body.entry-mode[data-view=disposal] #dpFab{display:inline-flex;position:fixed;right:14px;bottom:82px;z-index:45;border-radius:40px;padding:13px 18px;box-shadow:0 8px 24px #0004;font-size:14px}
  [data-view=borang] .toolbar{flex-wrap:wrap;overflow:visible}
  [data-view=borang] #bpSearch{flex-basis:100%}
  [data-view=borang] .toolbar #bpNew{display:none!important}
@@ -1436,6 +1436,7 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
       <div class="nav-grp">Tools</div>
       <button type="button" class="btn nav-go nav-item" data-view="map" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m1%206%207-3%208%203%207-3v15l-7%203-8-3-7%203z%27%2F%3E%3Cpath%20d%3D%27M8%203v15M16%206v15%27%2F%3E%3C%2Fsvg%3E')">Location Map</button>
       <button type="button" class="btn nav-go nav-item" data-view="borang" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%272%27%20width%3D%278%27%20height%3D%274%27%20rx%3D%271%27%2F%3E%3Cpath%20d%3D%27M9%2012h6M9%2016h6%27%2F%3E%3C%2Fsvg%3E')">Handover Form</button>
+      <button type="button" class="btn nav-go nav-item" data-view="ipad" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M16%204h2a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2V6a2%202%200%200%201%202-2h2%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%272%27%20width%3D%278%27%20height%3D%274%27%20rx%3D%271%27%2F%3E%3Cpath%20d%3D%27M9%2012h6M9%2016h6%27%2F%3E%3C%2Fsvg%3E')">iPad Leasing Form</button>
       <button type="button" class="btn nav-go nav-item" data-view="disposal" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%206h18M8%206V4a2%202%200%200%201%202-2h4a2%202%200%200%201%202%202v2M19%206l-1%2014a2%202%200%200%201-2%202H8a2%202%200%200%201-2-2L5%206%27%2F%3E%3C%2Fsvg%3E')">Disposal Form</button>
       <button type="button" class="btn nav-go nav-item" data-view="disposed" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M21%208v13H3V8M1%203h22v5H1zM10%2012h4%27%2F%3E%3C%2Fsvg%3E')">Disposed Assets<span class="count" id="navCountDisp" hidden>0</span></button>
       <button type="button" class="btn nav-go nav-item" data-view="reports" style="--ic:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8z%27%2F%3E%3Cpath%20d%3D%27M14%202v6h6M8%2013h8M8%2017h8%27%2F%3E%3C%2Fsvg%3E')">Reports &amp; Export</button>
@@ -1546,6 +1547,17 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
           <button class="btn sm primary entry-ok" id="bpNew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New form</button>
         </div>
         <div class="table-wrap" style="max-height:none"><table class="grid"><thead><tr><th style="width:38px"></th><th>No.</th><th>Department / location</th><th>Equipment</th><th>Serial no.</th><th>Name</th><th>Status</th><th></th></tr></thead><tbody id="bpBody" data-noi18n></tbody></table></div>
+      </section>
+
+      <section class="view card" data-view="ipad" hidden>
+        <div class="toolbar" style="border-top:0">
+          <input id="ilSearch" placeholder="Search name, location, equipment, serial…" style="flex:1;min-width:200px">
+          <span class="count" id="ilCount" data-noi18n></span>
+          <button class="btn sm" id="ilRefresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg>Refresh</button>
+          <button class="btn sm" id="ilPrintSel" data-noi18n><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Print selected (0)</button>
+          <button class="btn sm primary entry-ok" id="ilNew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New form</button>
+        </div>
+        <div class="table-wrap" style="max-height:none"><table class="grid"><thead><tr><th style="width:38px"></th><th>No.</th><th>Department / location</th><th>Equipment</th><th>Serial no.</th><th>Name</th><th>Status</th><th></th></tr></thead><tbody id="ilBody" data-noi18n></tbody></table></div>
       </section>
 
       <section class="view card" data-view="disposal" hidden>
@@ -1691,6 +1703,28 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
   <div class="dialog-actions"><button type="button" class="btn" id="bpPreview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Preview</button><div class="row"><button type="button" class="btn" id="bpCancel">Cancel</button><button type="submit" class="btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Save form</button></div></div></form>
 </div></div>
 
+<div class="modal" id="ilModal"><div class="dialog">
+  <div class="dialog-head"><h2 id="ilTitle" data-noi18n>New form</h2><button class="icon-btn" id="ilClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <form id="ilForm"><div class="dialog-body bp-form">
+    <div class="form-sec"><h4>Borang Sewaan iPad (iPad Leasing Form)</h4><div class="formgrid">
+      <div class="field"><label for="il_nama">NAMA</label><input id="il_nama"></div>
+      <div class="field"><label for="il_jawatan">JAWATAN</label><input id="il_jawatan"></div>
+      <div class="field"><label for="il_lainLain">LAIN-LAIN</label><input id="il_lainLain" list="ilLainList"><datalist id="ilLainList"><option value="PROJECTOR"><option value="HDMI CABLE"><option value="WEBCAM"><option value="HEADSET"></datalist></div>
+      <div class="field wide"><label for="il_bahagian">BAHAGIAN</label><textarea id="il_bahagian" rows="2"></textarea></div>
+      <div class="field"><label>JENIS PERALATAN</label><div class="bp-checks"><label>IPAD / TABLET</label></div></div>
+      <div class="field"><label>JENIS PERKHIDMATAN</label><div class="bp-checks"><label><input type="radio" name="il_perk" value="pembelian"> PEMBELIAN</label><label><input type="radio" name="il_perk" value="sewa"> SEWA</label><label><input type="radio" name="il_perk" value=""> —</label></div></div>
+    </div></div>
+    <div class="form-sec"><h4>Equipment</h4>
+      <div id="ilItems"></div>
+      <div class="small" id="ilItemWarn" hidden style="color:var(--warn);margin:6px 0">The original form has 4 rows. More items may push the form onto a second page.</div>
+      <div class="row" style="margin-top:8px"><button type="button" class="btn sm" id="ilAddItem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add row</button><button type="button" class="btn sm" id="ilPickBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Add iPad from inventory</button></div>
+      <div id="ilPick" hidden class="bp-pick"><input id="ilPickQ" placeholder="Search iPad / tablet: tag, serial, model, owner…"><div id="ilPickList" data-noi18n></div></div>
+    </div>
+    <p class="small muted" style="margin:14px 0 0">The declaration, signatures, dates and the return confirmation section are left blank to be filled in by pen after printing.</p>
+  </div>
+  <div class="dialog-actions"><button type="button" class="btn" id="ilPreview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>Preview</button><div class="row"><button type="button" class="btn" id="ilCancel">Cancel</button><button type="submit" class="btn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Save form</button></div></div></form>
+</div></div>
+
 <div class="modal" id="dpModal"><div class="dialog">
   <div class="dialog-head"><h2 id="dpTitle" data-noi18n>New form</h2><button class="icon-btn" id="dpClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <form id="dpForm"><div class="dialog-body bp-form">
@@ -1725,7 +1759,7 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
 <!-- Confirm dialog -->
 <div class="modal confirm" id="confirmModal"><div class="dialog"><div class="dialog-head"><h2 id="cfTitle" data-noi18n>Confirm</h2></div><div class="dialog-body" id="cfBody" data-noi18n></div><div class="dialog-actions" style="justify-content:flex-end" id="cfActions" data-noi18n></div></div></div>
 
-<button class="btn gold" id="bpFab" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New form</button>
+<button class="btn gold" id="bpFab" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New form</button><button class="btn gold" id="ilFab" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New form</button>
 <button class="btn gold" id="dpFab" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New form</button>
 
 <div class="toasts" id="toasts" data-noi18n aria-live="polite"></div>
@@ -2125,7 +2159,7 @@ const PERIODS=['1 Month','3 Months','6 Months','9 Months','1 Year','2 Years','3 
 const PERIOD_MONTHS={'1 Month':1,'3 Months':3,'6 Months':6,'9 Months':9,'1 Year':12,'2 Years':24,'3 Years':36,'4 Years':48,'5 Years':60};
 const FILTER_IDS=['typeFilter','subtypeFilter','brandFilter','ageFilter','schoolFilter','statusFilter','locationFilter','ownershipFilter'];
 const dispSel=new Set();
-const VIEWS={dashboard:['Dashboard','Overview of all IT assets'],inventory:['Inventory','Search, filter and manage asset records'],warranty:['Warranty & Alerts','Warranties ending soon and assets that need attention'],map:['Location Map','Interactive school map · edit class names by year (updated 2 Dec 2026)'],reports:['Reports & Export','Printable reports, Excel export and backups'],audit:['Audit Logs','Sign-ins and changes by every user'],access:['Manage Access','Add users and choose Admin or View access'],requests:['Requests','Edit and delete requests that need admin approval'],borang:['Handover Form','IT equipment handover forms (BTM-02 V.2)'],disposal:['Disposal Form','Disposal requests (Borang 1) for Faulty and To Dispose assets'],trash:['Deleted Assets','Restore assets that were deleted'],backups:['Backups','Save copies of the inventory to OneDrive and restore any of them'],auditrep:['Audit Report','Reports for auditors: asset register, summary, exceptions, movement and stock-take'],storage:['In Storage','Assets with a Storage status, kept apart from the live inventory'],disposed:['Disposed Assets','Assets with a Dispose status, kept apart from the live inventory']};
+const VIEWS={dashboard:['Dashboard','Overview of all IT assets'],inventory:['Inventory','Search, filter and manage asset records'],warranty:['Warranty & Alerts','Warranties ending soon and assets that need attention'],map:['Location Map','Interactive school map · edit class names by year (updated 2 Dec 2026)'],reports:['Reports & Export','Printable reports, Excel export and backups'],audit:['Audit Logs','Sign-ins and changes by every user'],access:['Manage Access','Add users and choose Admin or View access'],requests:['Requests','Edit and delete requests that need admin approval'],ipad:['iPad Leasing Form','Lease forms for iPads and tablets'],borang:['Handover Form','IT equipment handover forms (BTM-02 V.2)'],disposal:['Disposal Form','Disposal requests (Borang 1) for Faulty and To Dispose assets'],trash:['Deleted Assets','Restore assets that were deleted'],backups:['Backups','Save copies of the inventory to OneDrive and restore any of them'],auditrep:['Audit Report','Reports for auditors: asset register, summary, exceptions, movement and stock-take'],storage:['In Storage','Assets with a Storage status, kept apart from the live inventory'],disposed:['Disposed Assets','Assets with a Dispose status, kept apart from the live inventory']};
 let assets=[], page=1, pageSize=25, sortKey='Asset Tag', sortDir=1, selectedAssets=new Set(), quick='', charts={}, editId=null, currentView='dashboard', drawerId=null, drawerList=[], wTab='soon', activeSessionId=null;
 
 const $=id=>document.getElementById(id);
@@ -2619,6 +2653,7 @@ function showView(v){
   if(v==='audit'){renderAudit();loadAudit().then(renderAudit)}
   if(v==='access')renderAccess(true);
   if(v==='borang'){renderBorang();bpLoad().then(renderBorang)}
+  if(v==='ipad'){renderIpad();ilLoad().then(renderIpad)}
   if(v==='disposal'){renderDisposal();dpLoad().then(()=>{renderDisposal();dpRunAuto(false)})}
   if(v==='backups')renderBackups(true);
   if(v==='disposed')$('dispSearch').value='';
@@ -3001,7 +3036,7 @@ async function createBackup(note){
   const now=new Date(),p=n=>String(n).padStart(2,'0');
   const ts=`${now.getFullYear()}-${p(now.getMonth()+1)}-${p(now.getDate())}_${p(now.getHours())}-${p(now.getMinutes())}-${p(now.getSeconds())}`;
   const files={};
-  for(const [k,f] of [['handover',BP_FILE],['disposal',DP_FILE],['trash',TRASH_FILE],['map',MAP_YEARS_FILE],['mapAudit',MAP_AUDIT_FILE],['access',ACCESS_FILE],['requests',REQ_FILE]]){try{const r=await store.read(f);if(r)files[k]=r.data}catch(e){console.warn(e)}}
+  for(const [k,f] of [['handover',BP_FILE],['ipad',IL_FILE],['disposal',DP_FILE],['trash',TRASH_FILE],['map',MAP_YEARS_FILE],['mapAudit',MAP_AUDIT_FILE],['access',ACCESS_FILE],['requests',REQ_FILE]]){try{const r=await store.read(f);if(r)files[k]=r.data}catch(e){console.warn(e)}}
   const slug=String(note||'').toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,30);
   const name=`backup_${ts}_${assets.length}-assets${slug?'_'+slug:''}.json`;
   /* pictures and signed copies: copied inside OneDrive into a folder next to the backup file */
@@ -3047,9 +3082,9 @@ async function restoreBackup(id){
     if(!list){toast(T('This file is not a valid backup.'),'error');return}
     const inf=bkInfo(it);
     const bf=(j&&!Array.isArray(j)&&j.files)||{};
-    const extra=['handover','disposal','trash','map','requests'].filter(k=>bf[k]);
+    const extra=['handover','ipad','disposal','trash','map','requests'].filter(k=>bf[k]);
     const pic=(j&&!Array.isArray(j)&&j.pictures&&j.pictures.folder)?j.pictures:null;
-    const labels={handover:'Handover forms',disposal:'Disposal forms',trash:'Deleted items',map:'Location Map (rooms, codes, class names)',requests:'Requests'};
+    const labels={handover:'Handover forms',ipad:'iPad leasing forms',disposal:'Disposal forms',trash:'Deleted items',map:'Location Map (rooms, codes, class names)',requests:'Requests'};
     if(pic)extra.push('pictures');labels.pictures=`Pictures & signed copies (${pic?pic.files:0} files)`;
     let mode;
     if(extra.length){
@@ -3065,7 +3100,7 @@ async function restoreBackup(id){
     if(mode==='all'){
       const put=async(f,d)=>{const et=await store.stat(f);const r=await store.write(f,d,et);return r};
       const done=[];
-      for(const [k,f] of [['handover',BP_FILE],['disposal',DP_FILE],['trash',TRASH_FILE],['map',MAP_YEARS_FILE],['requests',REQ_FILE]]){
+      for(const [k,f] of [['handover',BP_FILE],['ipad',IL_FILE],['disposal',DP_FILE],['trash',TRASH_FILE],['map',MAP_YEARS_FILE],['requests',REQ_FILE]]){
         if(!bf[k])continue;
         try{const r=await put(f,bf[k]);if(k==='map')mapEtag=r.etag;done.push(labels[k])}catch(err){console.error(err);toast('Could not restore '+labels[k]+': '+err.message,'error',7000)}
       }
@@ -3621,9 +3656,144 @@ $('drHandover').onclick=async()=>{
 };
 
 
+/* =================== iPad Leasing Form (same layout as the Handover Form; tablets only) =================== */
+const IL_FILE='ipad-leasing.json';let ilForms=[],ilEditId=null,ilSel=new Set(),ilLoaded=false;
+const isTablet=a=>/tablet|ipad/i.test(val(a,'Asset Type')+' '+val(a,'Sub-type'));
+function ilBlank(){return {nama:'',jawatan:'',bahagian:'',jenis:{ipad:true},lainLain:'',perkhidmatan:'',items:[{peralatan:'',siri:''},{peralatan:'',siri:''},{peralatan:'',siri:''},{peralatan:'',siri:''}],persetujuan:'',ulasan:'',tarikhPeminjam:'',tarikhKetua:'',retNamaBtm:'',retNamaPeminjam:'',retTarikhBtm:'',retTarikhPeminjam:'',nota:''}}
+async function ilLoad(){try{const r=await store.read(IL_FILE);ilForms=r&&Array.isArray(r.data.forms)?r.data.forms:[];ilLoaded=true}catch(e){console.warn(e)}return ilForms}
+async function ilUpdate(fn){for(let i=0;i<5;i++){const r=await store.read(IL_FILE);const list=r&&Array.isArray(r.data.forms)?r.data.forms:[];const next=fn(list.slice());try{await store.write(IL_FILE,{format:'SYSHHB_IPAD_LEASING',forms:next},r?r.etag:null);ilForms=next;return next}catch(e){if(e.status===412||e.status===409)continue;throw e}}throw new Error('Could not save the form')}
+function ilStatus(f){if(f.nama)return ['info',T('Leased')];return ['plain',T('Draft')]}
+function bpCanEdit(){return currentRole==='admin'||currentRole==='dataentry'}
+function ilFiltered(){const q=norm($('ilSearch').value);return ilForms.filter(f=>!q||norm([f.nama,f.jawatan,f.bahagian,f.lainLain,f.nota,...(f.items||[]).map(i=>i.peralatan+' '+i.siri)].join(' ')).includes(q))}
+function ilTypes(f){return ['iPad',(f.lainLain||'').trim()].filter(x=>x&&!/^[-–—]+$/.test(x)).join(' · ')}
+function ilTypesOld(f){const j=f.jenis||{};const a=[];if(j.laptop)a.push('Laptop');if(j.komputer)a.push('Komputer');if(j.printer)a.push('Printer');const o=(f.lainLain||'').trim();if(o&&!/^[-–—]+$/.test(o))a.push(o);return a.join(' · ')||'—'}
+function renderIpad(){
+  if(currentView!=='ipad')return;
+  const list=ilFiltered().slice().sort((a,b)=>(b.no||0)-(a.no||0));
+  $('ilCount').innerHTML=T('{n} of {t} forms',{n:`<b>${fmtNum(list.length)}</b>`,t:fmtNum(ilForms.length)});
+  $('ilPrintSel').lastChild.textContent=T('Print selected ({n})',{n:ilSel.size});
+  $('ilBody').innerHTML=list.map(f=>{const it=(f.items||[]).find(i=>i.peralatan)||{};const [c,l]=ilStatus(f);
+    return `<tr data-il="${f.id}"><td class="cb"><input type="checkbox" data-il-sel="${f.id}" ${ilSel.has(f.id)?'checked':''} aria-label="Select"></td><td class="tag">${f.no||'—'}</td><td data-label="${T('Department / location')}">${escapeHtml(f.bahagian||'—')}</td><td data-label="${T('Equipment')}">${escapeHtml((it.peralatan||'—').split('\n')[0])}<span class="sub">${escapeHtml(ilTypes(f))}</span></td><td data-label="${T('Serial no.')}">${escapeHtml(it.siri||'—')}</td><td data-label="${T('Name')}">${escapeHtml(f.nama||'—')}</td><td data-label="${T('Status')}"><span class="pill ${c}">${l}</span></td><td class="bp-act">${attBtn('il',f)}<button class="btn sm" data-il-print="${f.id}">${T('Print')}</button>${bpCanEdit()?`<button class="btn sm" data-il-edit="${f.id}">${T('Edit')}</button><button class="btn sm" data-il-dup="${f.id}">${T('Duplicate')}</button>`:''}${currentRole==='admin'?`<button class="btn sm danger" data-il-del="${f.id}">${T('Delete')}</button>`:''}</td></tr>`}).join('')||`<tr style="cursor:default"><td colspan="8" class="empty-state">${ilLoaded?T('No forms yet. Click New form to create one.'):T('Loading…')}</td></tr>`;
+}
+
+/* ---------- editor ---------- */
+function ilItemRow(it,i){return `<div class="bp-item"><span class="bp-bil">${i+1}</span><textarea rows="2" data-il-f="peralatan" placeholder="${T('Equipment (brand, model, notes)')}">${escapeHtml(it.peralatan||'')}</textarea><input data-il-f="siri" value="${escapeHtml(it.siri||'')}" placeholder="${T('Serial number')}"><button type="button" class="icon-btn" data-il-rm="${i}" aria-label="Remove">✕</button></div>`}
+function ilReadItems(){return [...document.querySelectorAll('#ilItems .bp-item')].map(r=>({peralatan:r.querySelector('[data-il-f=peralatan]').value.trim().toUpperCase(),siri:r.querySelector('[data-il-f=siri]').value.trim().toUpperCase()}))}
+function ilRenderItems(items){$('ilItems').innerHTML=items.map(ilItemRow).join('');$('ilItemWarn').hidden=items.length<=4}
+function ilOpen(id,dup){
+  if(!bpCanEdit())return;const src=id?ilForms.find(f=>f.id===id):null;const f=src?JSON.parse(JSON.stringify(src)):ilBlank();
+  ilEditId=dup?null:id;$('ilTitle').textContent=dup?T('Duplicate form'):id?T('Edit form'):T('New form');
+  const set=(k,v)=>{const el=$('il_'+k);if(el)el.value=v||''};
+  ['nama','jawatan','bahagian','lainLain','ulasan','tarikhPeminjam','tarikhKetua','retNamaBtm','retNamaPeminjam','retTarikhBtm','retTarikhPeminjam','nota'].forEach(k=>set(k,f[k]));
+  document.querySelectorAll('[name=il_perk]').forEach(r=>r.checked=r.value===(f.perkhidmatan||''));
+  document.querySelectorAll('[name=il_setuju]').forEach(r=>r.checked=r.value===(f.persetujuan||''));
+  ilRenderItems(f.items&&f.items.length?f.items:[{peralatan:'',siri:''}]);
+  $('ilPick').hidden=true;$('ilPickQ').value='';$('ilModal').classList.add('open');setTimeout(()=>$('il_nama').focus(),50);
+}
+function ilCollect(){
+  const g=k=>$('il_'+k).value.trim().toUpperCase();
+  return {nama:g('nama'),jawatan:g('jawatan'),bahagian:g('bahagian'),jenis:{ipad:true},lainLain:g('lainLain'),
+    perkhidmatan:(document.querySelector('[name=il_perk]:checked')||{}).value||'',items:ilReadItems().filter((it,i,a)=>it.peralatan||it.siri||i<1)};
+}
+async function ilSave(e){
+  e.preventDefault();const data=ilCollect(),now=new Date().toISOString();let saved;
+  try{
+    await ilUpdate(list=>{
+      if(ilEditId){const ix=list.findIndex(x=>x.id===ilEditId);if(ix<0)throw new Error(T('This form was deleted by someone else.'));list[ix]=saved={...list[ix],...data,updatedAt:now,updatedBy:currentUsername}}
+      else{const no=list.reduce((m,x)=>Math.max(m,x.no||0),0)+1;saved={id:newId(),no,...data,createdAt:now,createdBy:currentUsername,updatedAt:now,updatedBy:currentUsername};list.push(saved)}
+      return list});
+    addAuditEvent(ilEditId?'iPad form edited':'iPad form added',currentUsername,currentRole,{detail:`#${saved.no} ${saved.bahagian||''}`.slice(0,120)});
+    $('ilModal').classList.remove('open');toast(T('Form saved'));renderIpad();
+  }catch(err){console.error(err);toast(T('Could not save the form: ')+err.message,'error',6000)}
+}
+function ilPickRender(){const q=norm($('ilPickQ').value);const res=assets.filter(a=>isTablet(a)&&(!q||pickMatch(a,q))).slice(0,30);
+  $('ilPickList').innerHTML=res.map(a=>`<button type="button" class="bp-pick-item" data-il-asset="${escapeHtml(a._id)}"><b>${escapeHtml([val(a,'Brand'),val(a,'Model')].filter(Boolean).join(' ')||val(a,'Asset Type'))}</b><span>${pickLine(a)}</span></button>`).join('')||`<div class="small muted" style="padding:8px">${T('No assets match.')}</div>`}
+
+function ilPage(f){
+  f={...f,persetujuan:'',ulasan:'',tarikhPeminjam:'',tarikhKetua:'',retNamaBtm:'',retNamaPeminjam:'',retTarikhBtm:'',retTarikhPeminjam:'',nota:''};
+  const cb=v=>v?BOXC:BOX,items=(f.items&&f.items.length?f.items:[{peralatan:'',siri:''}]);
+  return `<div class="pg">
+<div class="btm">BTM-02 V.2</div><img class="crest" src="${BP_IMG_CREST}" alt=""><img class="jawi" src="${BP_IMG_JAWI}" alt=""><div class="ysh">YAYASAN SULTAN<br>HAJI HASSANAL BOLKIAH</div>
+<table class="t1"><colgroup><col style="width:44.3mm"><col></colgroup>
+<tr><td colspan="2" class="h hb">BAHAGIAN TEKNOLOGI MAKLUMAT</td></tr>
+<tr><td colspan="2" class="h hg">BORANG PENYERAHAN PERALATAN TEKNOLOGI MAKLUMAT</td></tr>
+<tr class="r"><td class="lb">NAMA :</td><td class="v ul">${bpE(f.nama)}</td></tr>
+<tr class="r"><td class="lb">JAWATAN :</td><td class="v ul">${bpE(f.jawatan)}</td></tr>
+<tr class="r"><td class="lb">BAHAGIAN :</td><td class="v ul">${bpE(f.bahagian)}</td></tr>
+<tr class="r"><td class="lb">JENIS PERALATAN :</td><td class="v">${BOXC} IPAD / TABLET</td></tr>
+<tr class="r"><td class="lb">LAIN-LAIN :</td><td class="v ul">${bpE(f.lainLain)}</td></tr>
+<tr class="r"><td class="lb">JENIS PERKHIDMATAN :</td><td class="v">${cb(f.perkhidmatan==='pembelian')} PEMBELIAN<span class="sp"></span>${cb(f.perkhidmatan==='sewa')} SEWA</td></tr>
+</table>
+<table class="t2"><colgroup><col style="width:7.9mm"><col style="width:97.5mm"><col></colgroup>
+<tr><td colspan="3" class="h hg h10">PERALATAN</td></tr>
+<tr class="ch"><td>BIL</td><td class="c">PERALATAN</td><td class="c">NOMBOR SIRI</td></tr>
+${items.map((it,i)=>`<tr class="it"><td>${i+1}</td><td class="c">${bpE(it.peralatan)}</td><td class="c b">${bpE(it.siri)}</td></tr>`).join('')}
+</table>
+<div class="rest"><div class="agr">
+<p class="gap"></p>
+<p>Dengan ini saya<br>${cb(f.persetujuan==='setuju')}&nbsp; <b>Bersetuju dan berjanji bahawa</b></p>
+<ol><li>Akan menjaga peralatan dengan baik dan mengunakan untuk tujuan pejabat sahaja.</li><li>Akan bertangungjawab diatas sebarang kerosakan dan kehilangan disebabkan kecuaian diri sendiri.</li><li>Akan menyerahkan semula peralatan tersebut pada tarikh yang telah dipersetujui atau dikehendaki berbuat demikian pada bila-bila masa.</li></ol>
+<p>${cb(f.persetujuan==='tidak')}&nbsp; <b>Tidak bersetuju</b><br>Ulasan tidak Bersetuju : </p>
+</div>
+<table class="t3"><colgroup><col style="width:39.7mm"><col></colgroup><tr><td></td><td class="v">${bpE(f.ulasan)}</td></tr></table>
+<p class="gap2"></p>
+<table class="t4"><colgroup><col style="width:19mm"><col style="width:71.4mm"><col style="width:23.8mm"><col></colgroup>
+<tr><td colspan="2" class="sh">TANDATANGAN PEMINJAM/PENERIMA</td><td colspan="2" class="sh">TANDATANGAN KETUA BAHAGIAN</td></tr>
+<tr><td colspan="2"></td><td colspan="2"></td></tr>
+<tr><td class="c">TARIKH :</td><td class="c v">${bpE(f.tarikhPeminjam)}</td><td class="c">TARIKH :</td><td class="c v">${bpE(f.tarikhKetua)}</td></tr>
+</table>
+<p class="gap2"></p>
+<table class="t5"><colgroup><col style="width:31.7mm"><col style="width:59.4mm"><col style="width:34.5mm"><col></colgroup>
+<tr><td colspan="4" class="h hg h9 bd">PENGESAHAN PERALATAN DITERIMA DENGAN BAIK SEMASA DIKEMBALIKAN</td></tr>
+<tr class="sub"><td colspan="2" class="bd c">BAHAGIAN TEKNOLOGI MAKLUMAT</td><td colspan="2" class="bd c">PENGAKUAN PEMINJAM/PENERIMA</td></tr>
+<tr class="rr"><td>NAMA :</td><td class="ul v">${bpE(f.retNamaBtm)}</td><td>NAMA :</td><td class="ul v">${bpE(f.retNamaPeminjam)}</td></tr>
+<tr class="rr"><td>TARIKH :</td><td class="ul v">${bpE(f.retTarikhBtm)}</td><td>TARIKH :</td><td class="ul v">${bpE(f.retTarikhPeminjam)}</td></tr>
+<tr class="rr"><td>TANDATANGAN :</td><td class="ul"></td><td>TANDATANGAN :</td><td class="ul"></td></tr>
+<tr class="rr"><td>NOTA :</td><td colspan="3" class="ul v">${bpE(f.nota)}</td></tr>
+</table>
+</div></div>`;
+}
+function ilPrint(forms,pre){
+  if(!forms.length){toast(T('Tick one or more forms first.'),'warn');if(pre)pre.close();return}
+  const w=pre||window.open('','_blank');if(!w){toast(T('Allow pop-ups for this site to open reports.'),'error');return}
+  if(pre)pre.document.open();
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>iPad Leasing Form</title><style>${BP_CSS}</style></head><body><div class="bar"><button onclick="window.print()">${T('Print / Save as PDF')}</button><span>${T('In the print window choose Paper: A4, Margins: None, Scale: 100%, and turn off Headers and footers.')}</span></div>${forms.map(ilPage).join('')}<script>document.querySelectorAll('.pg').forEach(function(pg){var mm=pg.offsetWidth/210,t1=pg.querySelector('.t1'),t2=pg.querySelector('.t2');t2.style.top=(t1.offsetTop+t1.offsetHeight+3.8*mm)+'px';pg.querySelector('.rest').style.top=(t2.offsetTop+t2.offsetHeight)+'px'});<\/script></body></html>`);
+  w.document.close();
+}
+/* ---------- events ---------- */
+$('ilNew').onclick=()=>ilOpen(null);
+$('ilFab').onclick=()=>ilOpen(null);
+$('ilRefresh').onclick=()=>ilLoad().then(()=>{renderIpad();toast(T('Forms refreshed'))});
+$('ilSearch').addEventListener('input',debounce(renderIpad,150));
+$('ilPrintSel').onclick=()=>ilPrint(ilForms.filter(f=>ilSel.has(f.id)).sort((a,b)=>(a.no||0)-(b.no||0)));
+$('ilBody').addEventListener('click',async e=>{
+  const sel=e.target.closest('[data-il-sel]');if(sel){sel.checked?ilSel.add(sel.dataset.ilSel):ilSel.delete(sel.dataset.ilSel);$('ilPrintSel').lastChild.textContent=T('Print selected ({n})',{n:ilSel.size});return}
+  const pr=e.target.closest('[data-il-print]');if(pr){ilPrint(ilForms.filter(f=>f.id===pr.dataset.ilPrint));return}
+  const ed=e.target.closest('[data-il-edit]');if(ed){ilOpen(ed.dataset.ilEdit);return}
+  const du=e.target.closest('[data-il-dup]');if(du){ilOpen(du.dataset.ilDup,true);return}
+  const de=e.target.closest('[data-il-del]');if(de){const f=ilForms.find(x=>x.id===de.dataset.ilDel);if(!f)return;
+    if(!await confirmDialog(T('Delete form?'),T('Form #{n} ({b}) will be deleted for everyone.',{n:f.no,b:f.bahagian||'—'}),T('Delete'),true))return;
+    try{await ilUpdate(l=>l.filter(x=>x.id!==f.id));ilSel.delete(f.id);addAuditEvent('iPad form deleted',currentUsername,currentRole,{detail:`#${f.no} ${f.bahagian||''}`.slice(0,120)});toast(T('Form deleted'),'warn');renderIpad()}catch(err){toast(err.message,'error')}
+    return}
+  const tr=e.target.closest('tr[data-il]');if(tr&&!e.target.closest('button,input')){if(bpCanEdit())ilOpen(tr.dataset.il);else ilPrint(ilForms.filter(f=>f.id===tr.dataset.il))}
+});
+$('ilForm').onsubmit=ilSave;
+$('ilClose').onclick=$('ilCancel').onclick=()=>$('ilModal').classList.remove('open');
+$('ilAddItem').onclick=()=>{const it=ilReadItems();it.push({peralatan:'',siri:''});ilRenderItems(it)};
+$('ilItems').addEventListener('click',e=>{const b=e.target.closest('[data-il-rm]');if(!b)return;const it=ilReadItems();it.splice(Number(b.dataset.ilRm),1);ilRenderItems(it.length?it:[{peralatan:'',siri:''}])});
+$('ilPickBtn').onclick=()=>{$('ilPick').hidden=!$('ilPick').hidden;if(!$('ilPick').hidden){ilPickRender();$('ilPickQ').focus()}};
+$('ilPickQ').addEventListener('input',debounce(ilPickRender,150));
+$('ilPickList').addEventListener('click',e=>{const b=e.target.closest('[data-il-asset]');if(!b)return;const a=byId(b.dataset.ilAsset);if(!a)return;
+  let it=ilReadItems();const line=[[val(a,'Brand'),val(a,'Model')].filter(Boolean).join(' ')||val(a,'Asset Type'),val(a,'Asset Tag')].filter(Boolean).join('\n');
+  const empty=it.findIndex(x=>!x.peralatan&&!x.siri);const row={peralatan:line,siri:val(a,'Serial Number')||'-'};if(empty>=0)it[empty]=row;else it.push(row);ilRenderItems(it);
+  if(!$('il_bahagian').value.trim()){$('il_bahagian').value=[val(a,'School / Division'),val(a,'Location'),val(a,'Room Code')].filter(Boolean).join(' – ')}
+  toast(T('Added to the form'))});
+$('ilPreview').onclick=()=>ilPrint([{...ilCollect(),no:0}]);
+
 /* ---------- attachments (signed copies) – shared by Handover and Disposal forms ---------- */
 const ATT_MAX=25*1024*1024,ATT_OK=/\.(pdf|png|jpe?g|webp|heic|docx?|xlsx?)$/i;
 const ATT={
+  il:{list:()=>ilForms,upd:ilUpdate,render:()=>renderIpad(),name:'iPad Leasing',idk:'id',field:'attachments',title:f=>T('Signed copy')+' · #'+(f.no||''),btn:'Upload signed copy',empty:'No signed copy uploaded yet.'},
   bp:{list:()=>bpForms,upd:bpUpdate,render:()=>renderBorang(),name:'Handover',idk:'id',field:'attachments',title:f=>T('Signed copy')+' · #'+(f.no||''),btn:'Upload signed copy',empty:'No signed copy uploaded yet.'},
   dp:{list:()=>dpForms,upd:dpUpdate,render:()=>renderDisposal(),name:'Disposal',idk:'id',field:'attachments',title:f=>T('Signed copy')+' · #'+(f.no||''),btn:'Upload signed copy',empty:'No signed copy uploaded yet.'},
   ap:{list:()=>assets,upd:async fn=>{fn(assets);persist()},render:()=>{if(typeof render==='function')render();if(drawerId&&byId(drawerId)&&document.getElementById('drawer').classList.contains('on'))openDrawer(drawerId)},name:'Asset',idk:'_id',field:'Photos',title:f=>T('Asset photos')+' · '+(val(f,'Asset Tag')||val(f,'Serial Number')),btn:'Upload photos',empty:'No photos uploaded yet.'},
