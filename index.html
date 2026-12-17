@@ -1482,7 +1482,6 @@ input:not([type]):not([readonly]):not(:placeholder-shown),input[type=text]:not([
           <select id="subtypeFilter" data-noi18n data-field="Sub-type"></select>
           <select id="brandFilter" data-noi18n data-field="Brand"></select>
           <select id="ageFilter" data-noi18n data-field="Age"></select>
-          <select id="userTypeFilter" data-noi18n data-field="User Type"></select>
           <select id="schoolFilter" data-noi18n data-field="School / Division"></select>
           <select id="statusFilter" data-noi18n data-field="Status"></select>
           <select id="locationFilter" data-noi18n data-field="Location"></select>
@@ -2113,10 +2112,10 @@ document.addEventListener('click',e=>{const l=e.target.closest('[data-lang]');if
 })();
 
 /* =================== SYSHHB IT Asset Inventory – app =================== */
-const FIELDS=["Asset Tag","Asset Type","Sub-type","Brand","Model","Serial Number","Ownership","Vendor","Year Acquired","PO No.","Invoice No.","DO No.","School / Division","Location","Room Code","Computer Name / Linked PC","Assigned User","User Type","IP Address","Connection","Status","Warranty Start Date","Warranty Period","Warranty End Date","Warranty Remaining","Remarks","Previous Location"];
+const FIELDS=["Asset Tag","Asset Type","Sub-type","Brand","Model","Serial Number","Ownership","Vendor","Year Acquired","PO No.","Invoice No.","DO No.","School / Division","Location","Room Code","Computer Name / Linked PC","Assigned User","IP Address","Connection","Status","Warranty Start Date","Warranty Period","Warranty End Date","Warranty Remaining","Remarks","Previous Location"];
 const GROUPS=[
   ['Identification',["Asset Tag","Asset Type","Sub-type","Brand","Model","Serial Number","Computer Name / Linked PC","IP Address","Connection","Status"]],
-  ['Location & assignment',["School / Division","Location","Room Code","Assigned User","User Type","Previous Location"]],
+  ['Location & assignment',["School / Division","Location","Room Code","Assigned User","Previous Location"]],
   ['Purchase',["Ownership","Vendor","Year Acquired","PO No.","Invoice No.","DO No."]],
   ['Warranty',["Warranty Start Date","Warranty Period","Warranty End Date","Warranty Remaining"]],
   ['Notes',["Remarks"]]
@@ -2125,7 +2124,7 @@ const KEY='it_asset_inventory_v2_excel_master', AUDIT_KEY='syshhb_inventory_audi
 function periodLabel(p){const m=String(p).match(/^(\d+)\s*Years?$/i);if(!m)return p;const y=Number(m[1]),ms=LANG==='ms';return ms?`${y*12} Bulan atau ${y} Tahun`:`${y*12} Months or ${y} ${y===1?'Year':'Years'}`}
 const PERIODS=['1 Month','3 Months','6 Months','9 Months','1 Year','2 Years','3 Years','4 Years','5 Years'];
 const PERIOD_MONTHS={'1 Month':1,'3 Months':3,'6 Months':6,'9 Months':9,'1 Year':12,'2 Years':24,'3 Years':36,'4 Years':48,'5 Years':60};
-const FILTER_IDS=['typeFilter','subtypeFilter','brandFilter','ageFilter','userTypeFilter','schoolFilter','statusFilter','locationFilter','ownershipFilter'];
+const FILTER_IDS=['typeFilter','subtypeFilter','brandFilter','ageFilter','schoolFilter','statusFilter','locationFilter','ownershipFilter'];
 const dispSel=new Set();
 const VIEWS={dashboard:['Dashboard','Overview of all IT assets'],inventory:['Inventory','Search, filter and manage asset records'],warranty:['Warranty & Alerts','Warranties ending soon and assets that need attention'],map:['Location Map','Interactive school map · edit class names by year (updated 2 Dec 2026)'],reports:['Reports & Export','Printable reports, Excel export and backups'],audit:['Audit Logs','Sign-ins and changes by every user'],access:['Manage Access','Add users and choose Admin or View access'],requests:['Requests','Edit and delete requests that need admin approval'],borang:['Handover Form','IT equipment handover forms (BTM-02 V.2)'],disposal:['Disposal Form','Disposal requests (Borang 1) for Faulty and To Dispose assets'],trash:['Deleted Assets','Restore assets that were deleted'],backups:['Backups','Save copies of the inventory to OneDrive and restore any of them'],auditrep:['Audit Report','Reports for auditors: asset register, summary, exceptions, movement and stock-take'],storage:['In Storage','Assets with a Storage status, kept apart from the live inventory'],disposed:['Disposed Assets','Assets with a Dispose status, kept apart from the live inventory']};
 let assets=[], page=1, pageSize=25, sortKey='Asset Tag', sortDir=1, selectedAssets=new Set(), quick='', charts={}, editId=null, currentView='dashboard', drawerId=null, drawerList=[], wTab='soon', activeSessionId=null;
@@ -2201,7 +2200,7 @@ const AGE_B=[['lt1','Less than 1 year'],['1-3','1 to 3 years'],['3-5','3 to 5 ye
 function assetAge(a){const y=parseInt(String(val(a,'Year Acquired')).match(/\d{4}/),10);return y?new Date().getFullYear()-y:null}
 function ageKey(a){const g=assetAge(a);if(g===null)return 'unk';if(g<1)return 'lt1';if(g<3)return '1-3';if(g<5)return '3-5';if(g<8)return '5-8';return '8p'}
 function fillAge(){const el=$('ageFilter'),old=el.value;el.innerHTML=`<option value="">${T('All ages')}</option>`+AGE_B.map(([k,l])=>`<option value="${k}">${T(l)}</option>`).join('');el.value=old}
-function fillFilters(){const L={typeFilter:'All types',subtypeFilter:'All sub-types',schoolFilter:'All schools',statusFilter:'All statuses',locationFilter:'All locations',ownershipFilter:'All ownership',brandFilter:'All brands',userTypeFilter:'All user types'};FILTER_IDS.forEach(id=>{const k=$(id).dataset.field;if(id==='ageFilter'){fillAge();return}options(id,id==='userTypeFilter'?[...new Set([...USER_TYPES,...unique(k)])]:unique(k),T(L[id]),assets.some(a=>!val(a,k)))})}
+function fillFilters(){const L={typeFilter:'All types',subtypeFilter:'All sub-types',schoolFilter:'All schools',statusFilter:'All statuses',locationFilter:'All locations',ownershipFilter:'All ownership',brandFilter:'All brands',userTypeFilter:'All user types'};FILTER_IDS.forEach(id=>{const k=$(id).dataset.field;if(id==='ageFilter'){fillAge();return}options(id,id==='userTypeFilter'?[...new Set([...USER_TYPES,...unique(k)])]:id==='statusFilter'?[...new Set([...unique(k),'IN IT OFFICE'])].sort((x,y)=>String(x).localeCompare(String(y))):unique(k),T(L[id]),assets.some(a=>!val(a,k)))})}
 const QUICK={active:'Active / in use',attention:'Needs attention',expiring:'Warranty ≤ 90 days',expired:'Warranty expired'};
 function filtered(){
   const q=norm($('search').value),fs=FILTER_IDS.map(id=>[$(id).dataset.field,$(id).value]).filter(x=>x[1]);
@@ -2323,7 +2322,7 @@ function openDrawer(id,list){
   const hist=readAuditLogs().filter(x=>x.assetId===id||(!x.assetId&&x.detail&&val(a,'Asset Tag')&&x.detail===val(a,'Asset Tag')&&/Asset/.test(x.event))).sort((p,q)=>String(q.time).localeCompare(String(p.time)));
   $('drBody').innerHTML=drawerPhotos(a)+
     `<div class="dr-sec"><h4>${T('Identification')}</h4>${kv(fk(a,["Brand","Model","Serial Number","Computer Name / Linked PC","IP Address","Connection"]),a)}</div>`+
-    `<div class="dr-sec"><h4>${T('Location & assignment')}</h4>${kv(["School / Division","Location","Room Code","Assigned User","User Type","Previous Location"],a)}</div>`+
+    `<div class="dr-sec"><h4>${T('Location & assignment')}</h4>${kv(["School / Division","Location","Room Code","Assigned User","Previous Location"],a)}</div>`+
     `<div class="dr-sec"><h4>${T('Warranty')}</h4>${wBar}<div style="margin-top:10px">${kv(["Warranty Start Date","Warranty Period","Warranty End Date"],a)}</div></div>`+
     `<div class="dr-sec"><h4>${T('Purchase')}</h4>${kv(["Ownership","Vendor","Year Acquired","PO No.","Invoice No.","DO No."],a)}</div>`+
     `<div class="dr-sec"><h4>${T('Remarks')}</h4><div class="small" style="white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px">${escapeHtml(val(a,'Remarks')||T('No remarks.'))}</div></div>`+
@@ -2386,7 +2385,7 @@ function fieldHtml(k){
   if(k==='Remarks')return `<div class="field wide"><label for="f${i}">${lbl}</label><textarea id="f${i}" name="${name}" rows="3">${escapeHtml(v)}</textarea></div>`;
   const noList=['Asset Tag','Serial Number','IP Address','PO No.','Invoice No.','DO No.'].includes(k);
   let opts=noList?[]:unique(k).slice(0,400);
-  if(k==='Status')opts=[...new Set([...['Active','In Use','In Storage','To Verify','Under Repair','Faulty','To Dispose','Pulled Out'],...opts])];
+  if(k==='Status')opts=[...new Set([...['Active','In Use','In Storage','In IT Office','To Verify','Under Repair','Faulty','To Dispose','Pulled Out'],...opts])];
   if(k==='User Type')opts=[...new Set([...USER_TYPES,...opts])];
   comboOpts[i]=opts;
   if(k==='PO No.'&&!editId&&!v)v=PO_PREFIX;
@@ -2593,7 +2592,7 @@ function assetPage(a,i,n){
   return `<div class="asset-title"><h2>${rEsc(val(a,'Asset Tag')||val(a,'Serial Number'))}</h2><span>${n>1?escapeHtml(T('Asset {n}: ',{n:i+1}).replace(/:\s*$/,''))+' / '+n:''}</span></div>
 ${assetSummary(a)}<table class="kv"><tbody>
 ${rows('Identification',fk(a,['Asset Tag','Asset Type','Sub-type','Brand','Model','Serial Number','Status','Computer Name / Linked PC','IP Address','Connection']))}
-${rows('Location & assignment',['School / Division','Location','Room Code','Assigned User','User Type','Previous Location'])}
+${rows('Location & assignment',['School / Division','Location','Room Code','Assigned User','Previous Location'])}
 ${rows('Purchase',['Ownership','Vendor','Year Acquired','PO No.','Invoice No.','DO No.'])}
 ${rows('Warranty',['Warranty Start Date','Warranty Period','Warranty End Date','Warranty Remaining'])}
 <tr class="sec"><td colspan="4">${escapeHtml(T('Remarks'))}</td></tr><tr><td colspan="4" class="remarks">${escapeHtml(val(a,'Remarks')||'—')}</td></tr>
@@ -3597,7 +3596,7 @@ $('bpPreview').onclick=()=>bpPrint([{...bpCollect(),no:0}]);
 $('drWhatsApp').onclick=()=>{
   const a=drawerId&&byId(drawerId);if(!a)return;
   const g=k=>val(a,k);const wd=g('Warranty End Date');
-  const L=[['Asset Tag',g('Asset Tag')],['Type',[g('Asset Type'),g('Sub-type')].filter(Boolean).join(' - ')],['Brand / Model',[g('Brand'),g('Model')].filter(Boolean).join(' ')],['Serial No.',g('Serial Number')],['Status',g('Status')],['Assigned to',[g('Assigned User'),g('User Type')&&'('+g('User Type')+')'].filter(Boolean).join(' ')],['Computer name',g('Computer Name / Linked PC')],['IP',g('IP Address')],['Location',[g('School / Division'),g('Location'),g('Room Code')].filter(Boolean).join(' / ')],['Warranty end',wd?(formatDisplayDate(toISO(wd))||wd):''],['Remarks',g('Remarks')]].filter(x=>x[1]);
+  const L=[['Asset Tag',g('Asset Tag')],['Type',[g('Asset Type'),g('Sub-type')].filter(Boolean).join(' - ')],['Brand / Model',[g('Brand'),g('Model')].filter(Boolean).join(' ')],['Serial No.',g('Serial Number')],['Status',g('Status')],['Assigned to',[g('Assigned User'),''].filter(Boolean).join(' ')],['Computer name',g('Computer Name / Linked PC')],['IP',g('IP Address')],['Location',[g('School / Division'),g('Location'),g('Room Code')].filter(Boolean).join(' / ')],['Warranty end',wd?(formatDisplayDate(toISO(wd))||wd):''],['Remarks',g('Remarks')]].filter(x=>x[1]);
   const text='*IT ASSET*\n'+L.map(x=>'*'+x[0]+':* '+x[1]).join('\n');
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
 };
