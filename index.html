@@ -1821,7 +1821,14 @@ const graphStore={
   path(name){return `/drives/${this.driveId}/items/${this.folderId}:/${encodeURIComponent(name)}`},
   async stat(name){const r=await gfetch(this.path(name)+'?$select=id,eTag');if(r.status===404)return null;if(!r.ok)throw httpErr(r);return (await r.json()).eTag},
   async meta(name){const r=await gfetch(this.path(name));if(r.status===404)return null;if(!r.ok)throw httpErr(r,'Could not read '+name);return r.json()},
-  async read(name){const j=await this.meta(name);if(!j)return null;const c=await fetch(j['@microsoft.graph.downloadUrl'],{cache:'no-store'});if(!c.ok)throw httpErr(c,'Could not download '+name);return {data:await c.json(),etag:j.eTag}},
+  async read(name){
+    const j=await this.meta(name);if(!j)return null;
+    /* ask Graph for the content itself (always the current version); fall back to the pre-signed download link */
+    let c=null;
+    try{const g=await gfetch(this.path(name)+':/content',{cache:'no-store'});if(g.ok)c=g}catch(e){}
+    if(!c){c=await fetch(j['@microsoft.graph.downloadUrl'],{cache:'no-store'});if(!c.ok)throw httpErr(c,'Could not download '+name)}
+    return {data:await c.json(),etag:j.eTag};
+  },
   async write(name,data,etag){
     const headers={'Content-Type':'application/json'};if(etag)headers['If-Match']=etag;
     const r=await gfetch(this.path(name)+':/content'+(etag?'':'?@microsoft.graph.conflictBehavior=fail'),{method:'PUT',headers,body:JSON.stringify(data)});
@@ -1886,8 +1893,20 @@ async function saveInventory(){
       if(attempt>0){const r=await store.read(INV_FILE);const remote=r?r.data.assets||[]:[];ensureIds(remote);etag=r?r.etag:null;assets=mergeOnto(remote,assets,changed,deleted);selectedAssets.clear();render()}
       const sent=assets.slice();
       try{
-        const res=await store.write(INV_FILE,invPayload(sent),etag);
+        const payload=invPayload(sent);
+        const res=await store.write(INV_FILE,payload,etag);
         invEtag=res.etag;baseline=snapshot(sent);
+        /* read the file back: make sure SharePoint really holds this version (a refresh must show the same data) */
+        try{
+          let ok=false;
+          for(let k=0;k<3&&!ok;k++){
+            if(k)await new Promise(r=>setTimeout(r,1500));
+            const chk=await store.read(INV_FILE);
+            ok=!!(chk&&chk.data&&chk.data.updatedAt===payload.updatedAt&&Array.isArray(chk.data.assets)&&chk.data.assets.length===sent.length);
+            if(ok&&chk.etag)invEtag=chk.etag;
+          }
+          if(!ok){console.warn('Saved file does not match yet');toast('Saved, but SharePoint is still showing the previous version. Wait a few seconds before refreshing.','warn',8000)}
+        }catch(chkErr){console.warn('Read-back check failed',chkErr)}
         invDirty=snapshot(assets).size!==baseline.size||[...snapshot(assets)].some(([id,s])=>baseline.get(id)!==s);
         $('savedAt').textContent=new Date().toLocaleString()+' by '+currentUsername;$('emptyDbNotice').hidden=assets.length>0;
         setSync('ok',attempt>0?'✓ Saved (merged with a colleague’s changes)':'✓ Saved');

@@ -283,6 +283,7 @@
     function ready() {
       if (document.readyState !== "complete") return false;
       if (app === "portal") return !!document.querySelector("main, .grid, .cards, #app *");
+      if (app === "ipad") return !!document.querySelector(".auth") || (!!document.querySelector("#wrap") && !document.getElementById("meter"));
       return !!document.querySelector(".auth, #wrap, nav.nav, .shell");
     }
     var iv = setInterval(function () {
